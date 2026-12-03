@@ -3,6 +3,7 @@ import { Galerie } from "@/features/galerie";
 import { Visite } from "@/features/guide";
 import { CoucheJeu, HudMission, MenuJeu, PastilleMission, Piste } from "@/features/jeu";
 import { MODE_NAVIGATION, Scene } from "@/features/scene";
+import { VisiteGroupe } from "@/features/visite-groupe";
 
 export const metadata: Metadata = { title: "Khaïma 2046 — la galerie" };
 
@@ -22,5 +23,11 @@ const jeu =
 // La page assemble l'interface (galerie), la 3D (scène), la visite (guide) et le jeu,
 // qui ne se parlent que par le store.
 export default function Page() {
-  return <Galerie scene={<Scene />} guide={<Visite />} jeu={jeu} />;
+  return (
+    <>
+      <Galerie scene={<Scene />} guide={<Visite />} jeu={jeu} />
+      {/* Défi P2P : visite à plusieurs, sans serveur */}
+      <VisiteGroupe contexte="musee" />
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ModeSimple } from "@/features/simple";
+import { VisiteGroupe } from "@/features/visite-groupe";
 
 export const metadata: Metadata = {
   title: "Khaïma 2046 — mode simple",
@@ -8,5 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ModeSimple />;
+  return (
+    <>
+      <ModeSimple />
+      {/* Défi P2P : visite à plusieurs, sans serveur */}
+      <VisiteGroupe contexte="simple" />
+    </>
+  );
 }
