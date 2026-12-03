@@ -85,13 +85,10 @@
      2 (8px) · 4 (16px) · 6 (24px) · 8 (32px) · 12 (48px) · 16 (64px) */
 }
 
-/* Défi AXOPEN : fenêtres « affiche » sur fond nuit (globals.css, classe .affiche).
-   Contrastes sur affiche-fond : sable 14,1:1 · nuit-texte 13:1 · affiche-texte-doux 9,9:1 · or 7,9:1. */
+/* Défi AXOPEN : fond des fenêtres « affiche » (globals.css, classe .affiche) : blanc tout simple.
+   Encre 19,6:1 · encre-douce 7,9:1 dessus. Hors @theme : pas d'utilitaire. */
 :root {
-  --color-affiche-fond: #0f1928; /* fond des fenêtres */
-  --color-affiche-bloc: #1b2740; /* bulles, cartes dans une fenêtre */
-  --color-affiche-ligne: #3a4760; /* séparateurs (décor) */
-  --color-affiche-texte-doux: #b9c2d3; /* légendes sur fond nuit */
+  --color-affiche-fond: #ffffff;
 }
 
 /*

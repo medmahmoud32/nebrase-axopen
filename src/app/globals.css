@@ -280,37 +280,19 @@ html[data-taille="tres-grand"] {
 }
 
 /* ───────── « Affiche » : la fenêtre de la Khaïma (défi AXOPEN, palette du commanditaire) ─────────
-   Toile rayée festonnée en haut (comme au guichet), papier sable, cadre nuit AXOPEN avec un filet or
+   Toile rayée festonnée en haut (comme au guichet), fond blanc, cadre nuit AXOPEN avec un filet or
    intérieur, ombre portée violette décalée (affiche imprimée). Pour les fenêtres, cartels et panneaux.
    Le filet et la toile ne gênent pas le texte : padding haut réservé. */
 /* Dans la couche components : les utilitaires (fixed, absolute, p-*) gardent la main ;
    seul l'espace réservé à la toile (padding-top) est imposé, hors couche. */
-/* Valeurs claires des tokens, figées sur :root : elles restent claires dans une affiche (voir plus bas) */
-:root {
-  --clair-encre: var(--color-encre);
-  --clair-encre-moyenne: var(--color-encre-moyenne);
-  --clair-encre-douce: var(--color-encre-douce);
-  --clair-sable-clair: var(--color-sable-clair);
-  --clair-sable: var(--color-sable);
-  --clair-papier: var(--color-papier);
-  --clair-ligne: var(--color-ligne);
-}
-
 @layer components {
   .affiche {
-    /* Thème nuit AXOPEN : les tokens sont redéfinis ici, tout le contenu (texte, boutons, champs,
-       bulles) suit sans toucher aux composants. Bouton principal = sable sur nuit. */
-    --color-encre: var(--clair-sable);
-    --color-encre-moyenne: var(--color-nuit-texte);
-    --color-encre-douce: var(--color-affiche-texte-doux);
-    --color-sable-clair: var(--color-affiche-fond);
-    --color-sable: var(--color-affiche-bloc);
-    --color-papier: var(--color-affiche-fond);
-    --color-ligne: var(--color-affiche-ligne);
+    /* Fond blanc tout simple ; le texte et les boutons gardent les tokens du site */
+    --color-sable-clair: var(--color-affiche-fond); /* champs et socles : blancs aussi */
     position: relative; /* repère de la toile ; fixed / absolute (utilitaires) l'emportent */
     background: var(--color-affiche-fond);
     color: var(--color-encre);
-    border: 2px solid var(--color-or);
+    border: 2px solid var(--color-encre);
     border-radius: var(--radius-vitre);
     box-shadow:
       inset 0 0 0 5px var(--color-sable-clair),
@@ -324,7 +306,7 @@ html[data-taille="tres-grand"] {
     inset: 0 0 auto;
     height: 1.25rem;
     border-radius: 2px 2px 0 0;
-    background: repeating-linear-gradient(90deg, var(--color-porte) 0 1.5rem, var(--clair-sable) 1.5rem 3rem);
+    background: repeating-linear-gradient(90deg, var(--color-porte) 0 1.5rem, var(--color-sable) 1.5rem 3rem);
     -webkit-mask: radial-gradient(circle at 50% 100%, transparent 0.55rem, black 0.6rem) 0 0 / 1.5rem 100%
       repeat-x;
     mask: radial-gradient(circle at 50% 100%, transparent 0.55rem, black 0.6rem) 0 0 / 1.5rem 100% repeat-x;
@@ -333,21 +315,6 @@ html[data-taille="tres-grand"] {
 }
 .affiche {
   padding-top: 2.5rem;
-}
-/* Dans une affiche, ce qui est posé sur une couleur vive (pastilles de salle, or, lumière) ou qui a
-   son propre décor (le billet) garde les tokens clairs : texte nuit, lisible. */
-.affiche :is([class*="bg-salle-"], .bg-dune, .bg-or, .bg-lumiere, .billet-scene) {
-  --color-encre: var(--clair-encre);
-  --color-encre-moyenne: var(--clair-encre-moyenne);
-  --color-encre-douce: var(--clair-encre-douce);
-  --color-sable-clair: var(--clair-sable-clair);
-  --color-sable: var(--clair-sable);
-  --color-papier: var(--clair-papier);
-  --color-ligne: var(--clair-ligne);
-}
-/* Cartes blanches (carte des salles) : bloc nuit dans une affiche */
-.affiche .bg-white {
-  background-color: var(--color-affiche-bloc);
 }
 @media (prefers-reduced-motion: no-preference) {
   .affiche {
