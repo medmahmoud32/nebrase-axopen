@@ -78,7 +78,7 @@ export function EntreeAccueil() {
         initial={sansCascade ? false : "cache"}
         animate="visible"
         variants={cascade}
-        className="court:gap-3 flex w-full flex-col items-center gap-5 text-center"
+        className="flex w-full flex-col items-center gap-[clamp(0.375rem,1.7svh,1.25rem)] text-center"
       >
         <Bloc>
           <p className="font-chiffre text-encre-douce text-xs tracking-[0.08em] sm:text-[13px]">
@@ -90,7 +90,7 @@ export function EntreeAccueil() {
         <Bloc className="flex flex-col items-center gap-2">
           <Animation
             nom="bienvenue"
-            className="court:hidden block size-14 sm:size-16"
+            className="block size-14 sm:size-[clamp(2.5rem,8svh,4rem)] [@media(max-height:820px)]:hidden"
             secours={
               // eslint-disable-next-line @next/next/no-img-element -- SVG statique, export sans optimisation d'images
               <img src="/logo-khaima.svg" alt="" width={64} height={64} className="block size-full" />
@@ -98,7 +98,7 @@ export function EntreeAccueil() {
           />
           <h1
             id="titre-accueil"
-            className="font-titre court:text-6xl text-5xl leading-none font-semibold sm:text-[80px]"
+            className="font-titre text-[clamp(2.5rem,min(13vw,8.5svh),5rem)] leading-none font-semibold"
           >
             <span className="sr-only">{TITRE}</span>
             <m.span aria-hidden="true" variants={lettres} className="inline-block whitespace-nowrap">
@@ -108,22 +108,22 @@ export function EntreeAccueil() {
                 </m.span>
               ))}
             </m.span>
-            <span className="font-texte text-encre-moyenne court:mt-1 court:text-xl mt-2 block text-lg font-medium sm:text-2xl">
+            <span className="font-texte text-encre-moyenne mt-[clamp(0.25rem,1svh,0.5rem)] block text-lg font-medium sm:text-[clamp(1.0625rem,2.8svh,1.5rem)]">
               le musée du futur
             </span>
           </h1>
         </Bloc>
 
         <Bloc>
-          <p className="text-encre-moyenne text-base leading-relaxed sm:text-[19px]">
+          <p className="text-encre-moyenne text-base leading-relaxed sm:text-[clamp(0.9375rem,2.5svh,1.1875rem)]">
             Quarante ans de réussites humaines, de 2006 à 2046.
           </p>
         </Bloc>
 
         <Bloc>
-          <figure className="rounded-bouton bg-or/20 court:p-3 m-0 flex items-start gap-3 p-4 text-left">
+          <figure className="rounded-bouton bg-or/20 m-0 flex items-start gap-3 p-[clamp(0.5rem,1.6svh,1rem)] text-left">
             {/* A1 (Sprint 7) : portrait réel de Mariem, narratrice (décoratif : son nom est dans la légende) */}
-            <PortraitGuide guide="mariem" className="court:size-11 size-14" />
+            <PortraitGuide guide="mariem" className="size-14 sm:size-[clamp(2.75rem,8svh,3.5rem)]" />
             <div>
               <blockquote className="m-0 text-[15px] leading-normal sm:text-base">
                 « J&apos;ai vu l&apos;avenir. Il est beau, mais mes souvenirs s&apos;effacent. Aidez-moi à les
@@ -150,7 +150,7 @@ export function EntreeAccueil() {
           <BoutonSon />
         </Bloc>
 
-        <Bloc className="court:hidden">
+        <Bloc className="[@media(max-height:940px)]:hidden">
           <p className="text-encre-douce text-[13px]">
             Environ 5 minutes · Son d&apos;ambiance au premier clic
           </p>

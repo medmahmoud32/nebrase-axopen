@@ -11,6 +11,10 @@ import { prenomAffiche } from "@/lib/visiteur";
 import { useMusee } from "@/store";
 
 // Le guichet (CSS 3D, billet animé) n'est chargé qu'au clic : jamais dans le premier chargement
+/** Hauteur fluide : suit la hauteur de l'écran, jamais sous 44 px (cible tactile) */
+const HAUTEUR_PRINCIPAL = { height: "clamp(2.75rem, 7.5svh, 3.5rem)" };
+const HAUTEUR_SECONDAIRE = { height: "clamp(2.75rem, 6.5svh, 3rem)" };
+
 const Guichet = dynamic(() => import("./Guichet").then((m) => m.Guichet), { ssr: false });
 
 /**
@@ -43,16 +47,16 @@ export function EntreeBillet() {
   const aUnPrenom = Boolean(billet?.trim());
 
   return (
-    <div className="flex w-full flex-col gap-2.5">
+    <div className="flex w-full flex-col gap-[clamp(0.375rem,1.4svh,0.625rem)]">
       {prenom ? (
         <>
-          <p className="font-titre text-2xl font-semibold">
+          <p className="font-titre text-2xl font-semibold sm:text-[clamp(1.25rem,3.6svh,1.5rem)]">
             Bon retour, <bdi>{prenom}</bdi> !
           </p>
-          <LienBouton href={destination} taille="lg">
+          <LienBouton href={destination} taille="lg" style={HAUTEUR_PRINCIPAL}>
             Continuer ma mission
           </LienBouton>
-          <Bouton variante="secondaire" onClick={() => setConfirmer(true)}>
+          <Bouton variante="secondaire" style={HAUTEUR_SECONDAIRE} onClick={() => setConfirmer(true)}>
             {aUnPrenom ? (
               <span>
                 Je ne suis pas <bdi>{prenom}</bdi>
@@ -64,10 +68,10 @@ export function EntreeBillet() {
         </>
       ) : (
         <>
-          <Bouton taille="lg" onClick={commencer}>
+          <Bouton taille="lg" style={HAUTEUR_PRINCIPAL} onClick={commencer}>
             {MODE_JEU ? "Commencer l'aventure" : "Commencer la visite"}
           </Bouton>
-          <LienBouton href={ROUTES.choixGuide} variante="secondaire">
+          <LienBouton href={ROUTES.choixGuide} variante="secondaire" style={HAUTEUR_SECONDAIRE}>
             Visite guidée
           </LienBouton>
         </>
