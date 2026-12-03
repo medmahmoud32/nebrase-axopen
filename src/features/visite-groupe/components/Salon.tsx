@@ -68,22 +68,6 @@ export function Salon() {
           : "Vous êtes seul dans cette visite pour l'instant. Partagez le lien : la connexion se fera directement entre vos navigateurs."}
       </p>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="vg-nom" className="font-medium">
-          Votre prénom dans la visite
-        </label>
-        <input
-          id="vg-nom"
-          value={nom}
-          maxLength={30}
-          autoComplete="given-name"
-          onChange={(e) => setNom(e.target.value)}
-          onBlur={() => renommer(nom)}
-          onKeyDown={(e) => e.key === "Enter" && renommer(nom)}
-          className={CHAMP}
-        />
-      </div>
-
       <section aria-labelledby="vg-guide" className="flex flex-col gap-2">
         <h3 id="vg-guide" className="font-titre text-lg font-semibold">
           Visite guidée
@@ -134,23 +118,43 @@ export function Salon() {
 
       <Discussion />
 
-      <section
-        aria-labelledby="vg-reseau"
-        className="bg-sable-clair/80 rounded-vitre flex flex-col gap-1 p-3 text-sm"
-      >
-        <h3 id="vg-reseau" className="font-titre text-base font-semibold">
-          Réseau
-        </h3>
-        <p>
-          <strong className="font-chiffre">0 octet</strong> passé par notre serveur (nous n&apos;en avons
-          pas).
-        </p>
-        <p>
-          En direct entre navigateurs : <span className="font-chiffre">{octetsLisibles(octets.envoyes)}</span>{" "}
-          envoyés, <span className="font-chiffre">{octetsLisibles(octets.recus)}</span> reçus.
-        </p>
-        <p>Vos messages sont gardés dans ce navigateur (IndexedDB) et chez les autres visiteurs.</p>
-      </section>
+      <details className="bg-sable-clair/80 rounded-vitre p-3 text-sm">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium">
+          Réseau : 0 octet par notre serveur
+        </summary>
+        <div className="flex flex-col gap-1">
+          <p>
+            <strong className="font-chiffre">0 octet</strong> passé par notre serveur (nous n&apos;en avons
+            pas).
+          </p>
+          <p>
+            En direct entre navigateurs :{" "}
+            <span className="font-chiffre">{octetsLisibles(octets.envoyes)}</span> envoyés,{" "}
+            <span className="font-chiffre">{octetsLisibles(octets.recus)}</span> reçus.
+          </p>
+          <p>Vos messages sont gardés dans ce navigateur (IndexedDB) et chez les autres visiteurs.</p>
+        </div>
+      </details>
+      <details className="group">
+        <summary className="text-encre-douce inline-flex min-h-11 cursor-pointer items-center text-sm underline underline-offset-4">
+          Changer mon prénom
+        </summary>
+        <div className="flex flex-col gap-2 pt-2">
+          <label htmlFor="vg-nom" className="font-medium">
+            Votre prénom dans la visite
+          </label>
+          <input
+            id="vg-nom"
+            value={nom}
+            maxLength={30}
+            autoComplete="given-name"
+            onChange={(e) => setNom(e.target.value)}
+            onBlur={() => renommer(nom)}
+            onKeyDown={(e) => e.key === "Enter" && renommer(nom)}
+            className={CHAMP}
+          />
+        </div>
+      </details>
     </div>
   );
 }

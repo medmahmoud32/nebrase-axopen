@@ -13,7 +13,7 @@ export const COULEURS_VISITEURS = [
   "bg-salle-education",
   "bg-lumiere",
   "bg-dune",
-  "bg-porte",
+  "bg-or",
 ] as const;
 export const classeCouleur = (i: number) =>
   COULEURS_VISITEURS[Math.abs(Math.trunc(i)) % COULEURS_VISITEURS.length] ?? COULEURS_VISITEURS[0];

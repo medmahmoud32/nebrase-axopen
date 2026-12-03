@@ -72,6 +72,12 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
 
   const position = contexte === "musee" ? "top-20 left-1/2 -translate-x-1/2 sm:top-8" : "right-4 bottom-4";
 
+  // Musée : sous l'année, au-dessus des flèches de marche. Mode simple : juste au-dessus du bouton.
+  const placementPanneau =
+    contexte === "musee"
+      ? "inset-x-3 top-36 max-h-[calc(100svh-15rem)] sm:inset-x-auto sm:top-60 sm:right-8 sm:max-h-[calc(100svh-31rem)] sm:min-h-64 sm:w-[360px]"
+      : "inset-x-3 bottom-20 max-h-[calc(100svh-7rem)] sm:inset-x-auto sm:right-4 sm:w-[360px]";
+
   return (
     <>
       <button
@@ -80,7 +86,7 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
         aria-expanded={ouvert}
         aria-controls="vg-panneau"
         onClick={() => (ouvert ? fermer() : setOuvert(true))}
-        className={`vitre text-encre rounded-bouton shadow-vitre-md fixed z-30 inline-flex min-h-11 items-center gap-2 px-4 font-medium ${position}`}
+        className={`vitre text-encre rounded-bouton shadow-vitre-md fixed z-30 inline-flex min-h-11 items-center gap-2 px-3 text-sm font-medium ${position}`}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-2">
           <circle cx="9" cy="8" r="3" />
@@ -102,10 +108,10 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
               fermer();
             }
           }}
-          className="text-encre rounded-vitre shadow-vitre-lg fixed inset-x-3 top-36 bottom-24 z-40 overflow-y-auto p-6 sm:inset-x-auto sm:top-60 sm:right-8 sm:bottom-36 sm:w-[380px]"
+          className={`text-encre rounded-vitre shadow-vitre-lg fixed z-40 overflow-y-auto p-5 ${placementPanneau}`}
         >
           <div className="mb-4 flex items-start justify-between gap-2">
-            <h2 id="vg-titre" ref={titre} tabIndex={-1} className="font-titre text-2xl font-semibold">
+            <h2 id="vg-titre" ref={titre} tabIndex={-1} className="font-titre text-xl font-semibold">
               Visite à plusieurs
             </h2>
             <button

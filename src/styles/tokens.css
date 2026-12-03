@@ -1,6 +1,8 @@
 /*
  * ─────────────────────────────────────────────────────────────
  *  Design tokens « verre & sable » — Khaïma 2046
+ *  Version AXOPEN (défi « Débranchez le serveur ! ») : encre marine #0A121D et accent violet #8B5CF6
+ *  (couleurs du commanditaire), sable doré et ciel de désert au crépuscule.
  *  SOURCE UNIQUE des couleurs, polices, rayons et espacements.
  *  Synchronisé avec docs/design/tokens.json (pour Figma).
  *
@@ -12,35 +14,35 @@
  */
 @theme {
   /* Fonds */
-  --color-sable: #f6e7cf; /* fond principal */
-  --color-sable-clair: #fbf4e8; /* texte sur encre, socles */
+  --color-sable: #f3e5c4; /* fond principal */
+  --color-sable-clair: #fbf6ea; /* texte sur encre, socles */
   --color-papier: #fbf7f0; /* fond du mode simple */
-  --color-dune: #e7c89a; /* sol, dunes */
-  --color-ligne: #d8c6ae; /* séparateurs */
+  --color-dune: #e3c17f; /* sol, dunes */
+  --color-ligne: #d4c4a1; /* séparateurs */
 
   /* Accents */
-  --color-or: #d7a15a; /* chemin de lumière, progression */
-  --color-lumiere: #ffd27a; /* chemin éclairé, bouton de nuit */
-  --color-porte: #e07b2a; /* Porte 2026, focus clavier, Mariem */
-  --color-terre: #a76b3a; /* année secondaire */
+  --color-or: #d9a441; /* chemin de lumière, progression */
+  --color-lumiere: #ffd36b; /* chemin éclairé, bouton de nuit */
+  --color-porte: #8b5cf6; /* Porte 2026, focus clavier, Mariem */
+  --color-terre: #9a6b2f; /* année secondaire */
 
   /* Texte */
-  --color-encre: #3f2416; /* texte principal, bouton principal (contraste 12:1 sur sable) */
-  --color-encre-moyenne: #4a2d22; /* paragraphes */
-  --color-encre-douce: #6b4a30; /* légendes (contraste ≥ 6:1 sur sable) */
+  --color-encre: #0a121d; /* texte principal, bouton principal (contraste 12:1 sur sable) */
+  --color-encre-moyenne: #1c2738; /* paragraphes */
+  --color-encre-douce: #48546a; /* légendes (contraste ≥ 6:1 sur sable) */
 
   /* Futur et nuit */
   --color-brume: #9aa3ad; /* souvenirs effacés */
-  --color-nuit: #0f1a2e; /* mur des rêves */
+  --color-nuit: #0a121d; /* mur des rêves */
   --color-nuit-texte: #e8dccb; /* texte secondaire sur nuit */
 
   /* Ciel de la scène 3D (US-3.7) : aube 2006 → midi 2026 → couchant 2046 */
-  --color-ciel-aube-haut: #f4b9a0;
-  --color-ciel-aube-bas: #f8e3c8;
-  --color-ciel-midi-haut: #e5c18f;
-  --color-ciel-midi-bas: #f6e7cf;
-  --color-ciel-couchant-haut: #d9895b;
-  --color-ciel-couchant-bas: #f1c79b;
+  --color-ciel-aube-haut: #cdb9f2;
+  --color-ciel-aube-bas: #f6e6c8;
+  --color-ciel-midi-haut: #a9c9e8;
+  --color-ciel-midi-bas: #f3e5c4;
+  --color-ciel-couchant-haut: #7b5ad6;
+  --color-ciel-couchant-bas: #f2bb72;
 
   /* Illustration de Mariem (W8, finalisation) : visage et mains ; melhfa en porte et or */
   --color-peau: #8a5536;
@@ -56,10 +58,10 @@
 
   /* Salles (socles 3D et pastilles) */
   /* Sprint 10 (lot 2) : couleurs intuitives, encre dessus ≥ 4,5:1 ; jamais seules (icône + nom partout) */
-  --color-salle-sante: #ef6650; /* rouge (encre dessus : 4,5:1) */
+  --color-salle-sante: #e5674f; /* rouge (encre dessus : 4,5:1) */
   --color-salle-environnement: #6baf72; /* vert (5,4:1) */
-  --color-salle-espace: #9d8ae0; /* violet (4,8:1) */
-  --color-salle-numerique: #d7a15a; /* or (6,2:1) */
+  --color-salle-espace: #a387f5; /* violet (4,8:1) */
+  --color-salle-numerique: #d9a441; /* or (6,2:1) */
   --color-salle-education: #d98aa3; /* Sprint 10 : Éducation & Société (encre dessus : 5,5:1) */
 
   /* Polices (auto-hébergées via Fontsource, voir app/layout.tsx) */
@@ -70,9 +72,9 @@
 
   /* Ombres chaudes (B3, Sprint 6), teinte encre : vitres, cartes, boutons, Dialog.
      Utilisation Tailwind : shadow-vitre-sm, shadow-vitre-md, shadow-vitre-lg */
-  --shadow-vitre-sm: 0 1px 2px rgb(63 36 22 / 0.08), 0 2px 8px rgb(63 36 22 / 0.08);
-  --shadow-vitre-md: 0 4px 12px rgb(63 36 22 / 0.12), 0 8px 24px rgb(63 36 22 / 0.1);
-  --shadow-vitre-lg: 0 12px 32px rgb(63 36 22 / 0.16), 0 24px 64px rgb(63 36 22 / 0.14);
+  --shadow-vitre-sm: 0 1px 2px rgb(10 18 29 / 0.08), 0 2px 8px rgb(10 18 29 / 0.08);
+  --shadow-vitre-md: 0 4px 12px rgb(10 18 29 / 0.12), 0 8px 24px rgb(10 18 29 / 0.1);
+  --shadow-vitre-lg: 0 12px 32px rgb(10 18 29 / 0.16), 0 24px 64px rgb(10 18 29 / 0.14);
 
   /* Rayons : angles presque vifs, comme une vitrine de musée */
   --radius-bouton: 2px;

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Khaïma 2046" style="color:#3F2416">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Khaïma 2046" style="color:#0A121D">
   <title>Khaïma 2046</title>
-  <circle cx="48" cy="14" r="5" fill="#D7A15A"/>
+  <circle cx="48" cy="14" r="5" fill="#D9A441"/>
   <path d="M32 10 C30.5 25 19 39 4 49 L60 49 C45 39 33.5 25 32 10 Z" fill="currentColor"/>
-  <path d="M32 29 C31.2 37 28.5 43.5 23 49 L41 49 C35.5 43.5 32.8 37 32 29 Z" fill="#E07B2A"/>
+  <path d="M32 29 C31.2 37 28.5 43.5 23 49 L41 49 C35.5 43.5 32.8 37 32 29 Z" fill="#8B5CF6"/>
   <rect x="9" y="45" width="2.5" height="11" rx="1" fill="currentColor"/>
   <rect x="52.5" y="45" width="2.5" height="11" rx="1" fill="currentColor"/>
 </svg>

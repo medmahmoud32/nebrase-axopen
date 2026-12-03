@@ -21,7 +21,8 @@ export function Piste() {
     <div
       className={`pointer-events-none grid grid-cols-[1fr_auto_1fr] items-end gap-2 ${cartel ? "max-sm:hidden" : ""}`}
     >
-      <div className="justify-self-start">
+      {/* Cartel ouvert : le guide en coin se cache (sur un écran peu haut, le cartel descend jusqu'à lui) */}
+      <div className={`justify-self-start ${cartel ? "invisible" : ""}`}>
         <GuideCoin />
       </div>
       <Avatar />
