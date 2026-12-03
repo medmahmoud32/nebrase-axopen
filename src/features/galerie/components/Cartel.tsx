@@ -1,4 +1,4 @@
-import { Bouton, BoutonEcouter, IconeFermer, IconeSalle, ImageOeuvre, Vitre } from "@/components/ui";
+import { Bouton, BoutonEcouter, IconeFermer, IconeSalle, ImageOeuvre } from "@/components/ui";
 import { numero, SALLES, texteAudio } from "@/lib/oeuvres";
 import type { Oeuvre } from "@/lib/types";
 import { ID_BOUTON_HISTOIRE } from "../lib/useClavier";
@@ -14,18 +14,27 @@ type Props = {
 /** US-2.5 : petit cartel de l'œuvre ouverte. À gauche sur desktop, au-dessus de la barre sur mobile. */
 export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
   return (
-    <Vitre
-      as="section"
+    <section
       aria-labelledby="titre-cartel"
-      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-36 sm:left-8 sm:w-86 sm:p-6 ${masque ? "invisible" : ""}`}
+      className={`affiche pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-32 sm:left-8 sm:w-96 sm:p-6 ${masque ? "invisible" : ""}`}
     >
-      <p className="font-chiffre text-encre-douce flex justify-between text-xs sm:text-[13px]">
-        <span>{numero(oeuvre.numero)}</span>
-        <span className="inline-flex items-center gap-1">
-          <IconeSalle salle={oeuvre.salle} taille={14} />
-          Salle {SALLES[oeuvre.salle].nom}
-        </span>
-      </p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-chiffre text-encre-douce flex flex-wrap items-center gap-x-3 text-xs sm:text-[13px]">
+          <span>{numero(oeuvre.numero)}</span>
+          <span className="inline-flex items-center gap-1">
+            <IconeSalle salle={oeuvre.salle} taille={14} />
+            Salle {SALLES[oeuvre.salle].nom}
+          </span>
+        </p>
+        <button
+          type="button"
+          aria-label="Fermer le cartel"
+          onClick={onFermer}
+          className="rounded-bouton hover:bg-encre/5 -my-2 -mr-2 inline-grid size-11 flex-none place-items-center"
+        >
+          <IconeFermer />
+        </button>
+      </div>
       <div className="bg-encre/25 h-px" aria-hidden="true" />
       <div className="flex items-start gap-3">
         {/* I3 (Sprint 5) : vignette carrée ; le texte alternatif est lu, le titre reste à côté */}
@@ -48,7 +57,7 @@ export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
       </div>
       <p className="text-encre-moyenne text-[15px] leading-relaxed">{oeuvre.court}</p>
       <div className="flex flex-wrap gap-2">
-        <Bouton id={ID_BOUTON_HISTOIRE} className="flex-1" onClick={onLire}>
+        <Bouton id={ID_BOUTON_HISTOIRE} className="flex-1 whitespace-nowrap" onClick={onLire}>
           Lire l&apos;histoire
         </Bouton>
         {/* US-3.6 : la key coupe la lecture quand l'œuvre change (démontage du bouton). U6 : icône + texte. */}
@@ -58,15 +67,7 @@ export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
           texte={texteAudio(oeuvre)}
           nom="le cartel"
         />
-        <Bouton
-          variante="secondaire"
-          className="w-12 flex-none px-0"
-          aria-label="Fermer le cartel"
-          onClick={onFermer}
-        >
-          <IconeFermer />
-        </Bouton>
       </div>
-    </Vitre>
+    </section>
   );
 }

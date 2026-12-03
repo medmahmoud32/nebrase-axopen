@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Animation, Bouton, PortraitGuide, Vitre } from "@/components/ui";
+import { Animation, Bouton, PortraitGuide } from "@/components/ui";
 import { guidePourVisite, useGuideChoisi } from "@/lib/guides";
 
 const ETAPES = [
@@ -109,12 +109,11 @@ export function Didacticiel({ onFermer, depuisAide }: Props) {
   }, [onFermer]);
 
   return (
-    <Vitre
-      as="section"
+    <section
       id={ID_VITRE}
       tabIndex={-1}
       aria-labelledby="titre-didacticiel"
-      className="pointer-events-auto flex w-full flex-col gap-4 p-5 sm:max-w-[560px] sm:self-center sm:p-6"
+      className="affiche pointer-events-auto flex w-full flex-col gap-4 p-5 sm:max-w-[560px] sm:self-center sm:p-6"
     >
       {/* C4 (Sprint 6) : le guide choisi présente le didacticiel ; neutre en visite libre */}
       {guide ? (
@@ -170,6 +169,6 @@ export function Didacticiel({ onFermer, depuisAide }: Props) {
           {derniere ? "C'est parti" : "Suivant"}
         </Bouton>
       </div>
-    </Vitre>
+    </section>
   );
 }

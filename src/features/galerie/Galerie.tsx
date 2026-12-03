@@ -131,13 +131,13 @@ export function Galerie({ scene, guide, jeu }: Props) {
 
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 sm:p-8">
         <header className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-col items-start gap-1">
+          <div className="flex min-w-0 flex-wrap items-start gap-2">
             <Logo onClick={surLogo} />
             {/* Mode jeu : le mode simple reste visible (accessibilité), pas seulement dans le Menu */}
             {jeu?.actif ? (
               <Link
                 href={ROUTES.simple}
-                className="bg-sable-clair/90 rounded-bouton pointer-events-auto inline-flex min-h-11 items-center px-3 text-sm underline underline-offset-4"
+                className="vitre rounded-bouton shadow-vitre-sm pointer-events-auto inline-flex min-h-11 items-center px-4 text-sm font-medium underline underline-offset-4"
               >
                 Mode simple
               </Link>

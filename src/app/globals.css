@@ -278,3 +278,50 @@ html[data-taille="tres-grand"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* ───────── « Affiche » : la fenêtre de la Khaïma (défi AXOPEN, palette du commanditaire) ─────────
+   Toile rayée festonnée en haut (comme au guichet), papier sable, cadre nuit AXOPEN avec un filet or
+   intérieur, ombre portée violette décalée (affiche imprimée). Pour les fenêtres, cartels et panneaux.
+   Le filet et la toile ne gênent pas le texte : padding haut réservé. */
+/* Dans la couche components : les utilitaires (fixed, absolute, p-*) gardent la main ;
+   seul l'espace réservé à la toile (padding-top) est imposé, hors couche. */
+@layer components {
+  .affiche {
+    position: relative; /* repère de la toile ; fixed / absolute (utilitaires) l'emportent */
+    background: var(--color-sable-clair);
+    color: var(--color-encre);
+    border: 2px solid var(--color-encre);
+    border-radius: var(--radius-vitre);
+    box-shadow:
+      inset 0 0 0 5px var(--color-sable-clair),
+      inset 0 0 0 6px color-mix(in srgb, var(--color-or) 75%, transparent),
+      6px 6px 0 var(--color-porte),
+      0 18px 40px -12px color-mix(in srgb, var(--color-encre) 45%, transparent);
+  }
+  .affiche::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.25rem;
+    border-radius: 2px 2px 0 0;
+    background: repeating-linear-gradient(90deg, var(--color-porte) 0 1.5rem, var(--color-sable) 1.5rem 3rem);
+    -webkit-mask: radial-gradient(circle at 50% 100%, transparent 0.55rem, black 0.6rem) 0 0 / 1.5rem 100%
+      repeat-x;
+    mask: radial-gradient(circle at 50% 100%, transparent 0.55rem, black 0.6rem) 0 0 / 1.5rem 100% repeat-x;
+    pointer-events: none;
+  }
+}
+.affiche {
+  padding-top: 2.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .affiche {
+    animation: affiche-entree 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+@keyframes affiche-entree {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.6deg);
+  }
+}

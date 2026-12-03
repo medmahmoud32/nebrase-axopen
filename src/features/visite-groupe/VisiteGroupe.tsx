@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Vitre, IconeFermer } from "@/components/ui";
+import { IconeFermer } from "@/components/ui";
 import { normaliserCode } from "./lib/session";
 import { positionActuelle, usePublierPosition, useSuivreGuide, type Contexte } from "./lib/synchro";
 import { useVisite } from "./lib/useVisite";
@@ -102,8 +102,7 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
       </button>
 
       {ouvert ? (
-        <Vitre
-          as="section"
+        <section
           id="vg-panneau"
           aria-labelledby="vg-titre"
           onKeyDown={(e: KeyboardEvent) => {
@@ -113,7 +112,7 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
               fermer();
             }
           }}
-          className={`text-encre rounded-vitre shadow-vitre-lg fixed z-40 overflow-y-auto p-5 ${placementPanneau}`}
+          className={`affiche fixed z-40 overflow-y-auto p-5 ${placementPanneau}`}
         >
           <div className="mb-4 flex items-start justify-between gap-2">
             <h2 id="vg-titre" ref={titre} tabIndex={-1} className="font-titre text-xl font-semibold">
@@ -129,7 +128,7 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
             </button>
           </div>
           {code ? <Salon /> : <Accueil contexte={contexte} />}
-        </Vitre>
+        </section>
       ) : null}
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">

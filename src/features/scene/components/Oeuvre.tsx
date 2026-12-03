@@ -42,7 +42,8 @@ const LARGEUR_PLAQUE = 0.86;
 const LARGEUR_ENSEIGNE = 1.6;
 /** Sprint 10 : dalle ronde au sol, à la couleur de la salle (zone de pavillon) */
 const RAYON_DALLE = 1.25;
-const HAUTEUR_ENSEIGNE = 3.1;
+/** Bas de l'enseigne (3,35 − 0,47) au-dessus du haut de la vitrine survolée (≈ 2,84) : rien ne la cache */
+const HAUTEUR_ENSEIGNE = 3.35;
 
 /**
  * Une œuvre : socle à la couleur de sa salle, plateau sable clair, plaque (année + titre),
