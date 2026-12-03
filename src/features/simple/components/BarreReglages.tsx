@@ -21,7 +21,7 @@ export function BarreReglages({ lectureDisponible, enLecture, toutLire }: Props)
         type="button"
         onClick={() => setTaille(TAILLES[Math.max(i - 1, 0)])}
         disabled={i === 0}
-        aria-label="Réduire la taille du texte"
+        aria-label="A- : réduire la taille du texte"
         className={classeCarre}
       >
         A−
@@ -30,7 +30,7 @@ export function BarreReglages({ lectureDisponible, enLecture, toutLire }: Props)
         type="button"
         onClick={() => setTaille(TAILLES[Math.min(i + 1, TAILLES.length - 1)])}
         disabled={i === TAILLES.length - 1}
-        aria-label="Agrandir la taille du texte"
+        aria-label="A+ : agrandir la taille du texte"
         className={`${classeCarre} text-xl`}
       >
         A+

@@ -42,7 +42,7 @@ export function GalerieImages({ images, titre }: { images: ImageGalerie[]; titre
               differe={false}
               priorite
               sizes="(min-width: 1024px) 45vw, 92vw"
-              className="w-full"
+              className="w-full lg:aspect-[16/10]"
             />
           </m.div>
         </AnimatePresence>

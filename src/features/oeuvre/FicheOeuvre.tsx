@@ -71,12 +71,12 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
           </nav>
         </header>
 
-        <main id="contenu" className="flex flex-col gap-10">
+        <main id="contenu" className="flex flex-col gap-10 lg:gap-6">
           {/* Hero : l'année géante est un décor (aria-hidden) ; overflow hidden ICI seulement */}
-          <div className="relative overflow-hidden py-4 sm:py-8">
+          <div className="relative overflow-hidden py-4 sm:py-8 lg:py-2">
             <p
               aria-hidden="true"
-              className="font-chiffre text-dune pointer-events-none absolute -top-2 right-0 text-[clamp(5rem,22vw,15rem)] leading-none font-bold"
+              className="font-chiffre text-dune pointer-events-none absolute -top-2 right-0 text-[clamp(5rem,22vw,15rem)] leading-none font-bold lg:text-[9rem]"
             >
               {oeuvre.annee}
             </p>
@@ -92,7 +92,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
                   {oeuvre.futur ? "Futur · imaginé" : "Passé · réel"}
                 </span>
               </p>
-              <h1 className="font-titre max-w-[20ch] text-4xl leading-tight font-semibold sm:text-6xl">
+              <h1 className="font-titre max-w-[20ch] text-4xl leading-tight font-semibold sm:text-6xl lg:text-5xl">
                 {oeuvre.titre}
               </h1>
               <p className="max-w-[60ch] text-lg font-medium sm:text-xl">
@@ -101,7 +101,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-start lg:gap-10">
             {/* Colonne image : collante au défilement sur grand écran */}
             {images.length > 0 ? (
               <div className="lg:sticky lg:top-8">
@@ -109,7 +109,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
               </div>
             ) : null}
 
-            <div className={`flex flex-col gap-8 ${images.length > 0 ? "" : "lg:col-span-2"}`}>
+            <div className={`flex flex-col gap-8 lg:gap-4 ${images.length > 0 ? "" : "lg:col-span-2"}`}>
               <div>
                 <BoutonEcouter
                   cle={`fiche-${oeuvre.id}`}
@@ -125,7 +125,10 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
               </Apparition>
 
               {sections.map((s) => (
-                <Apparition key={s.titre} className="border-ligne flex flex-col gap-2 border-t pt-6">
+                <Apparition
+                  key={s.titre}
+                  className="border-ligne flex flex-col gap-2 border-t pt-6 lg:gap-1 lg:pt-3"
+                >
                   <h2 className="text-encre-douce text-sm font-bold tracking-[0.08em] uppercase">
                     {s.titre}
                   </h2>
@@ -134,7 +137,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
               ))}
 
               {!oeuvre.futur && oeuvre.source ? (
-                <Apparition className="border-ligne flex flex-col gap-2 border-t pt-6">
+                <Apparition className="border-ligne flex flex-col gap-2 border-t pt-6 lg:gap-1 lg:pt-3">
                   <h2 className="text-encre-douce text-sm font-bold tracking-[0.08em] uppercase">Source</h2>
                   <p>
                     <a

@@ -190,7 +190,10 @@ export function ModeSimple() {
 
             <Frise oeuvres={liste} />
 
-            <ul ref={listeRef} className="simple-liste m-0 grid list-none gap-5 p-0 sm:grid-cols-2">
+            <ul
+              ref={listeRef}
+              className="simple-liste m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-1"
+            >
               {liste.map((o, i) => (
                 <LigneOeuvre
                   key={o.id}
