@@ -12,7 +12,7 @@ export function famille(variable: string, repli: string): string {
   return valeur ? `${valeur}, ${repli}` : repli;
 }
 const MONO = () => famille("--police-space-mono", 'ui-monospace, "Courier New", monospace');
-const SANS = () => famille("--police-dm-sans", 'system-ui, "Segoe UI", sans-serif');
+const SANS = () => famille("--police-texte", 'system-ui, "Segoe UI", sans-serif');
 const POLICE_ANNEE = () => `700 128px ${MONO()}`;
 const POLICE_SOL = () => `700 120px ${MONO()}`;
 

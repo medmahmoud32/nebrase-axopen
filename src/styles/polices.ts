@@ -4,27 +4,28 @@ import localFont from "next/font/local";
  * Polices du site via next/font (perf) : fichiers woff2 auto-hébergés, servis par le site
  * (les mêmes que Fontsource, lus dans node_modules : aucun téléchargement externe au build).
  * - display "swap" : le texte s'affiche tout de suite avec un repli aux métriques ajustées (pas de saut).
- * - Préchargement : les 2 polices principales (Fraunces pour les titres, DM Sans pour le texte).
+ * - Préchargement : les 2 polices principales.
  * - Variables CSS posées sur <html> : tokens.css (--font-titre, --font-texte, --font-chiffre) les utilise.
  * Sous-ensemble latin seulement : il couvre le français (é, è, ê, ç, ï, œ…).
+ *
+ * Défi AXOPEN : titres en Bricolage Grotesque (grotesque expressive), texte en Atkinson Hyperlegible Next (variable 200-800),
+ * dessinée par le Braille Institute pour les personnes malvoyantes (lettres très distinctes : I l 1, O 0).
+ * Les noms de variables (--police-titre, --police-texte) restent neutres : changer de police = ce fichier.
  */
-export const fraunces = localFont({
-  src: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
-  weight: "100 900",
+export const titre = localFont({
+  src: "../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
+  weight: "200 800",
   display: "swap",
-  variable: "--police-fraunces",
-  fallback: ["Georgia", "serif"],
-  adjustFontFallback: "Times New Roman",
+  variable: "--police-titre",
+  fallback: ["system-ui", "sans-serif"],
+  adjustFontFallback: "Arial",
 });
 
-export const dmSans = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2", weight: "400" },
-    { path: "../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2", weight: "500" },
-    { path: "../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2", weight: "700" },
-  ],
+export const texte = localFont({
+  src: "../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+  weight: "200 800",
   display: "swap",
-  variable: "--police-dm-sans",
+  variable: "--police-texte",
   fallback: ["system-ui", "sans-serif"],
   adjustFontFallback: "Arial",
 });
@@ -39,4 +40,4 @@ export const spaceMono = localFont({
   adjustFontFallback: false,
 });
 
-export const classesPolices = `${fraunces.variable} ${dmSans.variable} ${spaceMono.variable}`;
+export const classesPolices = `${titre.variable} ${texte.variable} ${spaceMono.variable}`;

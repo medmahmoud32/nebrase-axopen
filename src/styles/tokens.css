@@ -66,8 +66,8 @@
 
   /* Polices (auto-hébergées via Fontsource, voir app/layout.tsx) */
   /* Perf : polices chargées par next/font (src/styles/polices.ts), variables posées sur <html> */
-  --font-titre: var(--police-fraunces), Georgia, serif;
-  --font-texte: var(--police-dm-sans), system-ui, sans-serif;
+  --font-titre: var(--police-titre), system-ui, sans-serif;
+  --font-texte: var(--police-texte), system-ui, sans-serif;
   --font-chiffre: var(--police-space-mono), ui-monospace, monospace;
 
   /* Ombres chaudes (B3, Sprint 6), teinte encre : vitres, cartes, boutons, Dialog.
@@ -83,6 +83,15 @@
 
   /* Espacements : utilisez l'échelle Tailwind (base 4px) en multiples de 8 :
      2 (8px) · 4 (16px) · 6 (24px) · 8 (32px) · 12 (48px) · 16 (64px) */
+}
+
+/* Défi AXOPEN : fenêtres « affiche » sur fond nuit (globals.css, classe .affiche).
+   Contrastes sur affiche-fond : sable 14,1:1 · nuit-texte 13:1 · affiche-texte-doux 9,9:1 · or 7,9:1. */
+:root {
+  --color-affiche-fond: #0f1928; /* fond des fenêtres */
+  --color-affiche-bloc: #1b2740; /* bulles, cartes dans une fenêtre */
+  --color-affiche-ligne: #3a4760; /* séparateurs (décor) */
+  --color-affiche-texte-doux: #b9c2d3; /* légendes sur fond nuit */
 }
 
 /*

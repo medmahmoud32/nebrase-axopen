@@ -46,7 +46,7 @@ function dessiner(
   // Polices du site (Fontsource) ; repli système tant qu'elles ne sont pas chargées
   ctx.font = `700 46px ${famille("--police-space-mono", "ui-monospace, monospace")}`;
   ctx.fillText(String(annee), MARGE, 24);
-  ctx.font = `700 38px ${famille("--police-dm-sans", "system-ui, sans-serif")}`;
+  ctx.font = `700 38px ${famille("--police-texte", "system-ui, sans-serif")}`;
   lignes(ctx, titre, LARGEUR - MARGE * 2).forEach((l, i) => ctx.fillText(l, MARGE, 88 + i * 46));
 }
 
