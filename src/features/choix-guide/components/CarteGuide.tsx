@@ -61,7 +61,7 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         animate={reduit ? undefined : { y: actif ? -10 : 0, scale: actif ? 1.03 : 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
-        className={`rounded-vitre bg-sable-clair has-focus-visible:outline-porte relative flex h-full flex-col gap-3 border-2 p-4 transition-[box-shadow,border-color] duration-200 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 ${
+        className={`rounded-vitre bg-sable-clair has-focus-visible:outline-porte court:gap-2 court:p-3 relative flex h-full flex-col gap-3 border-2 p-4 transition-[box-shadow,border-color] duration-200 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 ${
           actif
             ? "border-porte shadow-[0_0_0_2px_var(--color-porte),0_0_36px_var(--color-lumiere)]"
             : "border-ligne shadow-vitre-sm hover:shadow-vitre-md"
@@ -75,7 +75,7 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
         />
 
         <label
-          className="relative flex cursor-pointer flex-col items-center gap-2 text-center"
+          className="court:grid court:grid-cols-[auto_1fr] court:items-center court:gap-x-3 court:gap-y-0.5 court:text-left relative flex cursor-pointer flex-col items-center gap-2 text-center"
           style={{ transformStyle: "preserve-3d" }}
         >
           <input
@@ -87,17 +87,24 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
             className="sr-only"
           />
           {/* Portrait devant (il « respire » en CSS, voir PortraitGuide) */}
-          <span className="block" style={{ transform: "translateZ(36px)" }}>
-            <PortraitGuide guide={g.id} className="size-24 sm:size-28" taille={112} />
+          <span className="court:row-span-2 block" style={{ transform: "translateZ(36px)" }}>
+            <PortraitGuide guide={g.id} className="court:size-16 size-24 sm:size-28" taille={112} />
           </span>
-          <span className="font-titre text-2xl font-semibold" style={{ transform: "translateZ(18px)" }}>
+          <span
+            className="font-titre court:text-xl court:self-end text-2xl font-semibold"
+            style={{ transform: "translateZ(18px)" }}
+          >
             {g.nom}
           </span>
-          <span className="text-encre-douce text-sm font-medium">{g.role}</span>
-          <span className="text-encre-moyenne text-[15px] leading-relaxed">{g.presentation}</span>
+          <span className="text-encre-douce court:self-start court:leading-snug text-sm font-medium">
+            {g.role}
+          </span>
+          <span className="text-encre-moyenne court:col-span-2 court:mt-2 court:text-sm court:leading-snug text-[15px] leading-relaxed">
+            {g.presentation}
+          </span>
           <span
             aria-hidden="true"
-            className={`font-chiffre mt-1 text-sm font-bold ${actif ? "text-encre" : "text-transparent"}`}
+            className={`font-chiffre court:col-span-2 mt-1 text-sm font-bold ${actif ? "text-encre" : "text-transparent"}`}
           >
             ✓ Choisi
           </span>

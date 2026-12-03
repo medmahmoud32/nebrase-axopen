@@ -46,8 +46,13 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
         .getState()
         .rejoindre(invite, positionActuelle(contexte))
         .then(() => {
-          // Pas par-dessus une fenêtre de la galerie (mission, didacticiel) : elle garde le focus
-          if (!document.querySelector('[role="dialog"][data-state="open"], [aria-modal="true"]'))
+          // Au musée, le panneau ne s'ouvre pas tout seul (didacticiel, mission, cartel restent visibles) :
+          // le bouton affiche « Visite à plusieurs · n » et l'arrivée est annoncée. En mode simple, il s'ouvre,
+          // sauf par-dessus une fenêtre ouverte.
+          if (
+            contexte === "simple" &&
+            !document.querySelector('[role="dialog"][data-state="open"], [aria-modal="true"]')
+          )
             setOuvert(true);
           useVisite.getState().annoncer(`Vous avez rejoint la visite ${invite}.`);
         });
@@ -72,10 +77,10 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
 
   const position = contexte === "musee" ? "top-20 left-1/2 -translate-x-1/2 sm:top-8" : "right-4 bottom-4";
 
-  // Musée : sous l'année, au-dessus des flèches de marche. Mode simple : juste au-dessus du bouton.
+  // Musée : sous son bouton (en haut au centre), au-dessus de la barre du temps, sans cacher l'année ni les flèches. Mode simple : juste au-dessus du bouton.
   const placementPanneau =
     contexte === "musee"
-      ? "inset-x-3 top-36 max-h-[calc(100svh-15rem)] sm:inset-x-auto sm:top-60 sm:right-8 sm:max-h-[calc(100svh-31rem)] sm:min-h-64 sm:w-[360px]"
+      ? "inset-x-3 top-36 max-h-[calc(100svh-15rem)] sm:inset-x-auto sm:top-24 sm:left-1/2 sm:max-h-[calc(100svh-15rem)] sm:w-[380px] sm:-translate-x-1/2"
       : "inset-x-3 bottom-20 max-h-[calc(100svh-7rem)] sm:inset-x-auto sm:right-4 sm:w-[360px]";
 
   return (

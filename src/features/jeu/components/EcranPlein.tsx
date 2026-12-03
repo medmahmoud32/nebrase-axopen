@@ -78,11 +78,11 @@ export function EcranPlein({ ouvert, titre, description, onEchap, children }: Pr
           ref={contenu}
           className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4"
         >
-          <div className="bg-sable-clair text-encre rounded-vitre shadow-vitre-lg my-auto flex w-full max-w-[600px] flex-col gap-5 p-6 sm:p-10">
-            <RadixDialog.Title className="font-titre text-4xl leading-tight font-semibold sm:text-5xl">
+          <div className="bg-sable-clair text-encre rounded-vitre shadow-vitre-lg court:gap-3 court:p-7 my-auto flex w-full max-w-[600px] flex-col gap-5 p-6 sm:p-10">
+            <RadixDialog.Title className="font-titre court:text-4xl text-4xl leading-tight font-semibold sm:text-5xl">
               {titre}
             </RadixDialog.Title>
-            <RadixDialog.Description className="text-lg leading-relaxed sm:text-xl">
+            <RadixDialog.Description className="court:text-lg court:leading-snug text-lg leading-relaxed sm:text-xl">
               {description}
             </RadixDialog.Description>
             {children}

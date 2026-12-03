@@ -47,7 +47,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
   return (
     <div className="bg-papier text-encre min-h-svh">
       <BarreLecture />
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-8 sm:px-8 sm:py-12">
+      <div className="court:gap-4 court:py-5 mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-8 sm:px-8 sm:py-12">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href={ROUTES.accueil}
@@ -73,14 +73,14 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
 
         <main id="contenu" className="flex flex-col gap-10 lg:gap-6">
           {/* Hero : l'année géante est un décor (aria-hidden) ; overflow hidden ICI seulement */}
-          <div className="relative overflow-hidden py-4 sm:py-8 lg:py-2">
+          <div className="court:py-0 relative overflow-hidden py-4 sm:py-8 lg:py-2">
             <p
               aria-hidden="true"
-              className="font-chiffre text-dune pointer-events-none absolute -top-2 right-0 text-[clamp(5rem,22vw,15rem)] leading-none font-bold lg:text-[9rem]"
+              className="font-chiffre text-dune court:text-[7rem] pointer-events-none absolute -top-2 right-0 text-[clamp(5rem,22vw,15rem)] leading-none font-bold lg:text-[9rem]"
             >
               {oeuvre.annee}
             </p>
-            <div className="relative flex flex-col gap-4">
+            <div className="court:gap-2 relative flex flex-col gap-4">
               <p className="font-chiffre text-encre-douce flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-bold">
                 <span>{numero(oeuvre.numero)}</span>
                 <span>{oeuvre.annee}</span>
@@ -92,10 +92,10 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
                   {oeuvre.futur ? "Futur · imaginé" : "Passé · réel"}
                 </span>
               </p>
-              <h1 className="font-titre max-w-[20ch] text-4xl leading-tight font-semibold sm:text-6xl lg:text-5xl">
+              <h1 className="font-titre court:text-4xl max-w-[20ch] text-4xl leading-tight font-semibold sm:text-6xl lg:text-5xl">
                 {oeuvre.titre}
               </h1>
-              <p className="max-w-[60ch] text-lg font-medium sm:text-xl">
+              <p className="court:text-lg max-w-[60ch] text-lg font-medium sm:text-xl">
                 {oeuvre.futur ? "Souvenir du futur : imaginé." : "Fait réel, vérifié."} {oeuvre.court}
               </p>
             </div>
@@ -104,7 +104,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-start lg:gap-10">
             {/* Colonne image : collante au défilement sur grand écran */}
             {images.length > 0 ? (
-              <div className="lg:sticky lg:top-8">
+              <div className="court:lg:top-4 lg:sticky lg:top-8">
                 <GalerieImages images={images} titre={oeuvre.titre} />
               </div>
             ) : null}
@@ -121,7 +121,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
 
               <Apparition className="flex flex-col gap-2">
                 <h2 className="font-titre text-2xl font-semibold">Histoire</h2>
-                <p className="max-w-[62ch] text-lg leading-relaxed">{oeuvre.histoire}</p>
+                <p className="court:text-base max-w-[62ch] text-lg leading-relaxed">{oeuvre.histoire}</p>
               </Apparition>
 
               {sections.map((s) => (
@@ -132,7 +132,9 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
                   <h2 className="text-encre-douce text-sm font-bold tracking-[0.08em] uppercase">
                     {s.titre}
                   </h2>
-                  <p className="max-w-[62ch] text-base leading-relaxed sm:text-lg">{s.texte}</p>
+                  <p className="court:text-base court:leading-normal max-w-[62ch] text-base leading-relaxed sm:text-lg">
+                    {s.texte}
+                  </p>
                 </Apparition>
               ))}
 

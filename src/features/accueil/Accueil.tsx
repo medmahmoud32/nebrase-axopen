@@ -20,7 +20,7 @@ export function Accueil() {
       <Vitre
         as="section"
         aria-labelledby="titre-accueil"
-        className="relative flex w-full max-w-[640px] flex-col items-center p-6 sm:p-12"
+        className="court:p-6 relative flex w-full max-w-[640px] flex-col items-center p-6 sm:p-12"
       >
         <EntreeAccueil />
       </Vitre>

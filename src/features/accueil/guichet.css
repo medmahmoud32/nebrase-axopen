@@ -86,3 +86,16 @@
   overflow: hidden;
   padding: 0 1.5rem 2rem;
 }
+
+/* Écran d'ordinateur peu haut (portable à 125-150 %) : tout le guichet tient sans défiler */
+@media (min-width: 640px) and (max-height: 820px) {
+  .guichet-toile {
+    height: 2.5rem;
+  }
+  .guichet-sortie {
+    padding-bottom: 1.25rem;
+  }
+  .guichet-sortie .billet-scene {
+    width: min(92vw, 27rem);
+  }
+}

@@ -72,8 +72,8 @@ export function EcranMission() {
       onEchap={enCours ? fermer : undefined}
     >
       <figure className="m-0 flex items-start gap-3">
-        <PortraitGuide guide={g.id} className="size-16 flex-none" />
-        <blockquote className="bg-sable border-ligne rounded-vitre m-0 border p-3 text-base leading-relaxed">
+        <PortraitGuide guide={g.id} className="court:size-12 size-16 flex-none" />
+        <blockquote className="bg-sable border-ligne rounded-vitre court:py-2 court:text-[15px] court:leading-normal m-0 border p-3 text-base leading-relaxed">
           <span className="font-bold">{g.nom} : </span>
           {parole}
         </blockquote>

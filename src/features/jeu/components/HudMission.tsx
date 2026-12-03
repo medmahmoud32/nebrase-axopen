@@ -16,8 +16,10 @@ export function HudMission() {
   const commencee = useMusee((s) => s.missionCommencee);
   const objectifs = useObjectifs();
   // Rendu côté client uniquement (la galerie attend l'hydratation) : matchMedia est disponible.
-  // Replié par défaut sous 1280 px : il ne chevauche jamais le guide en coin ni la piste.
-  const [ouvert, setOuvert] = useState(() => window.matchMedia("(min-width: 1280px)").matches);
+  // Replié par défaut sous 1280 px de large ou 820 px de haut : il ne chevauche jamais le guide en coin ni la piste.
+  const [ouvert, setOuvert] = useState(
+    () => window.matchMedia("(min-width: 1280px) and (min-height: 821px)").matches,
+  );
   if (!commencee) return null;
   const faits = objectifs.filter((o) => o.fait).length;
 
@@ -25,7 +27,7 @@ export function HudMission() {
     <Vitre
       as="section"
       aria-label="Mission"
-      className="pointer-events-auto flex flex-col gap-2 px-4 py-2 sm:absolute sm:top-36 sm:left-8 sm:max-h-[calc(78svh-16rem)] sm:w-80 sm:overflow-y-auto sm:p-4"
+      className="court:max-h-[calc(100svh-27rem)] pointer-events-auto flex flex-col gap-2 px-4 py-2 sm:absolute sm:top-36 sm:left-8 sm:max-h-[calc(78svh-16rem)] sm:w-80 sm:overflow-y-auto sm:p-4"
     >
       <button
         type="button"

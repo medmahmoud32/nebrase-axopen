@@ -50,7 +50,7 @@ export function ChoixGuide() {
   };
 
   return (
-    <main id="contenu" className="relative min-h-svh overflow-hidden p-3 sm:p-8">
+    <main id="contenu" className="court:py-4 relative min-h-svh overflow-hidden p-3 sm:p-8">
       {/* A2 (Sprint 7) : même décor vivant que l'accueil (parallax, nuages, sable, rayons) */}
       <DesertVivant />
 
@@ -71,13 +71,13 @@ export function ChoixGuide() {
         <Vitre
           as="section"
           aria-labelledby="titre-choix"
-          className="relative mx-auto mt-4 flex max-w-[1100px] flex-col gap-5 p-4 sm:mt-8 sm:p-8"
+          className="court:mt-3 court:gap-3 court:p-5 relative mx-auto mt-4 flex max-w-[1100px] flex-col gap-5 p-4 sm:mt-8 sm:p-8"
         >
           <div className="flex flex-col gap-1 text-center">
-            <h1 id="titre-choix" className="font-titre text-3xl font-semibold sm:text-5xl">
+            <h1 id="titre-choix" className="font-titre court:text-4xl text-3xl font-semibold sm:text-5xl">
               Choisissez votre guide
             </h1>
-            <p className="text-encre-moyenne sm:text-lg">
+            <p className="text-encre-moyenne court:text-base sm:text-lg">
               Comme à l&apos;entrée d&apos;un vrai musée : qui vous accompagne dans la Khaïma ?
             </p>
           </div>
@@ -119,7 +119,7 @@ export function ChoixGuide() {
             </m.ul>
           </fieldset>
 
-          <div className="flex flex-col items-center gap-2">
+          <div className="court:flex-row court:flex-wrap court:justify-center court:gap-x-6 flex flex-col items-center gap-2">
             <Bouton taille="lg" onClick={entrer} disabled={!selection} className="w-full sm:w-auto">
               Entrer dans la Khaïma
             </Bouton>

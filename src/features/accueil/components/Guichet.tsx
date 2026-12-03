@@ -19,7 +19,7 @@ const DUREE_DECHIRURE_MS = 650;
 /** Lanterne suspendue (décor) */
 function Lanterne() {
   return (
-    <div aria-hidden="true" className="relative mx-auto -mt-1 grid h-20 w-16 place-items-center">
+    <div aria-hidden="true" className="court:hidden relative mx-auto -mt-1 grid h-20 w-16 place-items-center">
       <div className="guichet-halo absolute inset-0 rounded-full" />
       <svg viewBox="0 0 40 60" width="40" height="60" className="relative">
         <path d="M20 0 V10" className="stroke-encre" strokeWidth="2" />
@@ -95,11 +95,11 @@ export function Guichet({ onFermer }: { onFermer: () => void }) {
               <IconeFermer />
             </RadixDialog.Close>
 
-            <div className="flex flex-col gap-4 px-4 sm:px-8">
+            <div className="court:gap-3 flex flex-col gap-4 px-4 sm:px-8">
               <RadixDialog.Title className="sr-only">Le guichet de la Khaïma 2046</RadixDialog.Title>
               <div className="flex items-start gap-3">
-                <PortraitGuide guide="mariem" className="size-14 flex-none" />
-                <RadixDialog.Description className="bg-sable-clair border-ligne rounded-vitre m-0 flex-1 border p-3 text-base leading-relaxed">
+                <PortraitGuide guide="mariem" className="court:size-11 size-14 flex-none" />
+                <RadixDialog.Description className="bg-sable-clair border-ligne rounded-vitre court:py-2 m-0 flex-1 border p-3 text-base leading-relaxed">
                   <span className="font-bold">Mariem : </span>
                   {etape === "formulaire" ? (
                     "Bienvenue dans la Khaïma 2046 ! Quel est votre prénom ?"
@@ -143,7 +143,7 @@ export function Guichet({ onFermer }: { onFermer: () => void }) {
             </div>
 
             {/* Comptoir et fente de l'imprimante à billets */}
-            <div className="guichet-comptoir mt-4" aria-hidden="true">
+            <div className="guichet-comptoir court:mt-2 mt-4" aria-hidden="true">
               <div className="guichet-dessus" />
               <div className="guichet-facade flex items-start pt-3">
                 <div className="guichet-fente w-full" />
@@ -151,7 +151,7 @@ export function Guichet({ onFermer }: { onFermer: () => void }) {
             </div>
 
             {etape === "billet" && billet ? (
-              <div className="flex flex-col items-center gap-4">
+              <div className="court:gap-2 flex flex-col items-center gap-4">
                 <div className="guichet-sortie flex w-full justify-center">
                   <Billet
                     numero={billet.numero}
