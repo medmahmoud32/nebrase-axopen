@@ -18,6 +18,131 @@
 
 ---
 
+## Défi AXOPEN « Débranchez le serveur ! »
+
+> **Cette version de Khaïma 2046 n'a plus de serveur.** Même musée, même front-end que le sujet national
+> ([musee-2046](https://github.com/Ahmedyahya12/musee-2046)), mais tout ce que les visiteurs s'échangent passe
+> **directement de navigateur à navigateur** (P2P). Et on y ajoute ce qu'un musée seul ne permet pas : **la visite à plusieurs**.
+
+**Démo : https://medmahmoud32.github.io/nebrase-axopen/** (hébergement statique GitHub Pages, 0 €)
+
+### Ce qui est collaboratif, en P2P
+
+| Fonction                                                                                         | Où                                               | Données échangées           | Persistance                     |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------ | --------------------------- | ------------------------------- |
+| **Visite à plusieurs** : qui est là, qui regarde quelle œuvre, à quelle année                    | `/musee` (3D) et `/simple`                       | présence (awareness Yjs)    | aucune (éphémère)               |
+| **Discussion** du groupe                                                                         | panneau « Visite à plusieurs »                   | messages (Y.Array, CRDT)    | IndexedDB de chaque participant |
+| **Visite guidée** : un visiteur guide, les autres « suivent » (caméra, cartel ouvert, carte lue) | `/musee` ↔ `/simple` (même entre les deux modes) | position du guide           | aucune                          |
+| **Livre d'or** partagé par tous les visiteurs                                                    | `/reves`                                         | mots signés (Y.Array, CRDT) | IndexedDB de chaque visiteur    |
+
+### Tester en 1 minute (deux fenêtres)
+
+1. Fenêtre normale : ouvrez la démo, entrez dans le musée, cliquez **« Visite à plusieurs » → « Créer une visite » → « Copier le lien d'invitation »**.
+2. Fenêtre de **navigation privée** (ou un autre appareil, un autre réseau) : collez le lien.
+3. Les deux visiteurs se voient (« Connecté en direct à 1 visiteur »), discutent, et voient où est l'autre.
+4. Dans la première fenêtre : **« Guider le groupe »** ; dans la seconde : **« Suivre … »**. Quand le guide ouvre une œuvre (au musée 3D ou en mode simple), elle s'ouvre chez l'autre.
+5. Livre d'or (`/reves`, « Voir le livre quand même ») : signez dans une fenêtre, le mot apparaît dans l'autre en direct. Rechargez : il est toujours là (copie locale).
+
+### Architecture
+
+```mermaid
+flowchart LR
+  subgraph Statique["GitHub Pages (fichiers statiques, aucun code serveur)"]
+    S[HTML / JS / images]
+  end
+  subgraph Decouverte["Infrastructure publique de connexion (gratuite)"]
+    N[Relais Nostr publics<br/>signalisation chiffrée]
+    T[STUN Google / Cloudflare<br/>adresse publique]
+  end
+  A[Navigateur A<br/>Yjs + IndexedDB] <== WebRTC DataChannel<br/>données de la visite ==> B[Navigateur B<br/>Yjs + IndexedDB]
+  A <== WebRTC ==> C[Navigateur C<br/>Yjs + IndexedDB]
+  B <== WebRTC ==> C
+  S -. chargement de la page .-> A & B & C
+  A -. offres SDP chiffrées .-> N
+  B -. offres SDP chiffrées .-> N
+  A -. STUN .-> T
+```
+
+- **Aucun back-end à nous.** GitHub Pages sert des fichiers ; il ne voit passer aucune donnée de visite.
+- **Signalisation** (pour que deux navigateurs se trouvent) : relais **Nostr publics** via Trystero. Ils ne reçoivent que des
+  offres de connexion WebRTC **chiffrées** avec le code de la visite (le mot de passe du salon) : ils ne peuvent ni les lire, ni relayer nos données.
+- **STUN** publics (Google, Cloudflare) : servent seulement à découvrir son adresse publique.
+- **Données** (présence, messages, livre d'or) : canaux WebRTC directs, en maillage (chaque pair relié aux autres).
+
+### Choix des bibliothèques
+
+- **[Yjs](https://yjs.dev)** (CRDT) : chaque navigateur a sa copie du document ; les modifications fusionnent sans conflit,
+  dans n'importe quel ordre, même après des heures hors ligne. **Pas besoin d'un serveur qui arbitre.** L'_awareness_ de Yjs porte la présence (éphémère).
+- **[Trystero](https://github.com/dmotz/trystero)** (WebRTC + signalisation sans serveur) : nous avons d'abord testé `y-webrtc`, mais ses serveurs de
+  signalisation publics (`signaling.yjs.dev`, herokuapp) ne répondent plus. Trystero se connecte via des relais publics (Nostr, MQTT, BitTorrent…)
+  et chiffre la signalisation. Il est isolé dans **un seul fichier** (`src/p2p/transport.ts`) : changer de stratégie = changer un import.
+- **Fournisseur Yjs maison** (`src/p2p/yjsProvider.ts`, ~100 lignes) : synchronisation par vecteurs d'état + awareness au-dessus du transport.
+- **[y-indexeddb](https://github.com/yjs/y-indexeddb)** : _local-first_. Chaque visiteur garde sa copie (discussion, livre d'or) dans son navigateur ;
+  l'application s'ouvre hors ligne et se resynchronise au retour.
+- Tout le code P2P est **chargé à la demande** (import dynamique) : il ne pèse rien sur l'accueil tant qu'on ne visite pas à plusieurs.
+
+### Ce qui a été débranché
+
+La version du sujet national utilisait **Supabase** pour le livre d'or partagé et un **bureau du conservateur** (`/admin`) pour modérer.
+Ici, nous avons supprimé : le client Supabase et ses variables d'environnement, la table `signatures` et la table `admins`, 5 règles RLS,
+le trigger anti-spam, le canal temps réel `postgres_changes`, l'authentification email + mot de passe, et la page `/admin`.
+Le livre d'or garde **exactement la même interface** : seule l'implémentation de l'interface `StockageLivre` change (`src/p2p/livre.ts`).
+
+### Temps et code économisés (par rapport à une architecture client-serveur)
+
+| À écrire et faire tourner en client-serveur                                                                | Ici                            |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| API REST : créer / rejoindre une visite, envoyer / lister les messages, signer / lire le livre (~6 routes) | 0 route                        |
+| Serveur WebSocket pour la présence, le chat et le mode guide (diffusion, salles, reconnexions)             | 0 : WebRTC direct              |
+| Base de données : tables visites, participants, messages, signatures, admins + migrations                  | 0 table : Y.Doc dans IndexedDB |
+| Authentification, sessions, règles d'accès (RLS)                                                           | code de visite = clé du salon  |
+| Gestion des conflits d'écriture concurrente                                                                | CRDT Yjs (fusion automatique)  |
+| Déploiement : serveur + base + secrets + supervision                                                       | `git push` → GitHub Pages      |
+
+En lignes : **~1 000 lignes supprimées** (client Supabase, stockage en ligne, bureau `/admin`), remplacées par **~300 lignes** de P2P
+(`src/p2p/` : transport, fournisseur Yjs, livre d'or). La visite à plusieurs (présence, discussion, guide) tient en **~900 lignes d'interface**,
+sans une ligne de serveur.
+
+### Coût d'infrastructure
+
+|                                    | Client-serveur équivalent (ordre de grandeur)                             | Cette version                                   |
+| ---------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------- |
+| Hébergement du site                | 0 à 20 €/mois (Vercel Hobby / Pro)                                        | **0 €** (GitHub Pages)                          |
+| Base de données + temps réel       | ~25 €/mois (Supabase Pro, l'offre gratuite se met en pause sans activité) | **0 €** (navigateurs)                           |
+| Serveur WebSocket (présence, chat) | 5 à 20 €/mois (petite VM / PaaS)                                          | **0 €** (WebRTC)                                |
+| **Total**                          | **≈ 30 à 65 €/mois**, croissant avec le trafic                            | **≈ 0 €**, quel que soit le nombre de visiteurs |
+
+Le seul « coût » restant est porté par une infrastructure publique et gratuite (relais Nostr, STUN), sans compte ni clé.
+
+### Rendre le pouvoir aux visiteurs
+
+- **Pas de propriétaire central** : aucun serveur ne détient les conversations ni le livre d'or. Chaque visiteur en a une copie.
+- **Pas de point de panne unique** : si notre hébergement disparaît, une copie statique du site suffit à rouvrir le musée, et les données sont dans les navigateurs.
+- **Vie privée** : les messages d'une visite ne transitent que entre ses participants. Aucune collecte, aucun compte, aucun cookie de suivi.
+- **Hors ligne d'abord** : la discussion et le livre se relisent sans réseau et fusionnent au retour.
+
+### Limites (honnêtement)
+
+- **Modération** : il n'y a plus de conservateur pour supprimer un mot. Chaque navigateur filtre ce qu'il **affiche** (mots grossiers, longueur, format),
+  y compris ce qui vient d'un pair qui aurait contourné l'interface, et limite l'envoi à un mot toutes les 20 s. Mais un mot ne peut pas être retiré des autres copies.
+- **Persistance** : si tous les visiteurs qui ont une copie effacent leurs données, le livre est perdu. Un mot écrit seul reste chez son auteur jusqu'à ce qu'un autre visiteur se connecte en même temps.
+- **Confiance entre pairs** : quiconque a le code d'une visite peut la rejoindre et écrire. Le livre d'or est public par nature. Les noms ne sont pas vérifiés.
+- **Réseaux restrictifs** : sans serveur TURN, deux visiteurs derrière des NAT symétriques ou des pare-feu d'entreprise peuvent ne pas se connecter.
+  (Trystero accepte une configuration TURN si besoin : `turnConfig` dans `src/p2p/transport.ts`.)
+- **Dépendance à la signalisation publique** : si tous les relais Nostr choisis tombent, on ne peut plus se trouver (les données locales restent lisibles).
+  Trystero permet de basculer vers MQTT ou BitTorrent en changeant un import.
+- **Taille du groupe** : le maillage complet convient à une visite de groupe (quelques dizaines de pairs), pas à des milliers de visiteurs simultanés dans un même salon.
+
+### Où regarder dans le code
+
+- `src/p2p/transport.ts` : le seul fichier qui connaît Trystero (signalisation, STUN, statistiques).
+- `src/p2p/yjsProvider.ts` : synchronisation Yjs + présence au-dessus du transport.
+- `src/p2p/livre.ts` : le livre d'or P2P (même interface que l'ancienne version Supabase).
+- `src/features/visite-groupe/` : visite à plusieurs (présence, discussion, guide), branchée sur `/musee` et `/simple` sans modifier ces features (elle passe par le store).
+- `scripts/prefixer-base-path.mjs` + `.github/workflows/pages.yml` : export statique pour GitHub Pages.
+
+---
+
 ## Sommaire
 
 1. [Le projet en une minute](#1-le-projet-en-une-minute)
