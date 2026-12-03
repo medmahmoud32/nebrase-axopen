@@ -1,0 +1,301 @@
+{
+  "title": "Le musée à plusieurs",
+  "tagline": "Les réussites de l'Humanité, 2006 → 2046. Une visite à faire ensemble, sans serveur.",
+  "rooms": [
+    {
+      "id": "sante",
+      "name": "Santé",
+      "icon": "🧬",
+      "color": "#ff8fa3",
+      "intro": "Vingt ans pour apprendre à corriger le vivant, vacciner plus vite et soigner plus loin.",
+      "exhibits": [
+        {
+          "id": "vaccin-hpv",
+          "year": 2006,
+          "title": "Le premier vaccin contre un cancer",
+          "summary": "Un vaccin contre le papillomavirus (HPV), responsable de la plupart des cancers du col de l'utérus.",
+          "description": "En 2006, le premier vaccin contre les papillomavirus humains est autorisé. Pour la première fois, on prévient un cancer avec une simple vaccination. Là où la couverture vaccinale est forte, les lésions précancéreuses chutent nettement dans les années qui suivent.",
+          "visual": "💉",
+          "alt": "Une seringue de vaccin",
+          "future": false
+        },
+        {
+          "id": "crispr",
+          "year": 2012,
+          "title": "CRISPR-Cas9, les ciseaux génétiques",
+          "summary": "Emmanuelle Charpentier et Jennifer Doudna montrent qu'on peut couper l'ADN à un endroit précis.",
+          "description": "Publiée en 2012, cette technique transforme un mécanisme de défense des bactéries en outil d'édition du génome, simple et peu coûteux. Elle vaut à ses deux inventrices le prix Nobel de chimie 2020 et ouvre la voie à des thérapies géniques ciblées.",
+          "visual": "✂️",
+          "alt": "Des ciseaux, symbole de l'édition génétique",
+          "future": false
+        },
+        {
+          "id": "arn-messager",
+          "year": 2020,
+          "title": "Les vaccins à ARN messager",
+          "summary": "Des décennies de recherche fondamentale permettent des vaccins contre la COVID-19 en moins d'un an.",
+          "description": "Fin 2020, les premiers vaccins à ARN messager sont autorisés. Katalin Karikó et Drew Weissman, dont les travaux l'ont rendu possible, reçoivent le prix Nobel de médecine 2023. La plateforme est depuis étudiée contre d'autres virus et certains cancers.",
+          "visual": "🧪",
+          "alt": "Un tube à essai de laboratoire",
+          "future": false
+        },
+        {
+          "id": "casgevy",
+          "year": 2023,
+          "title": "Premier traitement CRISPR autorisé",
+          "summary": "La drépanocytose, maladie du sang très répandue en Afrique, devient traitable par édition génétique.",
+          "description": "En 2023, le Royaume-Uni puis les États-Unis autorisent le premier médicament basé sur CRISPR, contre la drépanocytose et la bêta-thalassémie. Onze ans seulement séparent la découverte de l'outil et le premier traitement approuvé.",
+          "visual": "🩸",
+          "alt": "Une goutte de sang",
+          "future": false
+        },
+        {
+          "id": "clinique-de-poche",
+          "year": 2039,
+          "title": "La clinique de poche",
+          "summary": "Souvenir du futur : un capteur à 2 € qui diagnostique trente maladies à partir d'une goutte de salive.",
+          "description": "Conçu par un collectif open hardware réparti sur quatre continents, ce capteur en papier fonctionne sans électricité ni réseau. Les résultats restent sur le téléphone du patient, qui choisit avec qui les partager. Les zones rurales y gagnent un diagnostic en dix minutes.",
+          "visual": "📱",
+          "alt": "Un téléphone affichant un diagnostic",
+          "future": true
+        }
+      ]
+    },
+    {
+      "id": "espace",
+      "name": "Espace",
+      "icon": "🚀",
+      "color": "#8fb8ff",
+      "intro": "Des fusées qui reviennent se poser, un trou noir photographié, et l'Univers vu comme jamais.",
+      "exhibits": [
+        {
+          "id": "curiosity",
+          "year": 2012,
+          "title": "Curiosity se pose sur Mars",
+          "summary": "Un laboratoire roulant d'une tonne descend sur Mars suspendu à une « grue céleste ».",
+          "description": "En août 2012, le rover Curiosity atterrit dans le cratère Gale. Il y trouve les traces d'un ancien lac capable d'accueillir la vie microbienne. Prévu pour deux ans, il roule encore plus de dix ans plus tard.",
+          "visual": "🔴",
+          "alt": "La planète Mars, rouge",
+          "future": false
+        },
+        {
+          "id": "philae",
+          "year": 2014,
+          "title": "Philae se pose sur une comète",
+          "summary": "La mission européenne Rosetta dépose un robot sur la comète 67P, à 500 millions de km.",
+          "description": "Le 12 novembre 2014, l'atterrisseur Philae devient le premier objet humain posé sur un noyau de comète. Après dix ans de voyage, Rosetta accompagne la comète pendant deux ans et analyse ces vestiges de la formation du Système solaire.",
+          "visual": "☄️",
+          "alt": "Une comète et sa queue",
+          "future": false
+        },
+        {
+          "id": "trou-noir",
+          "year": 2019,
+          "title": "La première image d'un trou noir",
+          "summary": "Huit radiotélescopes reliés forment un télescope de la taille de la Terre.",
+          "description": "En avril 2019, la collaboration Event Horizon Telescope publie l'image de l'ombre du trou noir supermassif de la galaxie M87. Plus de 200 chercheurs ont combiné les données de sites répartis sur toute la planète. Un bel exemple de réseau sans centre unique.",
+          "visual": "🕳️",
+          "alt": "Un anneau lumineux autour d'un disque noir",
+          "future": false
+        },
+        {
+          "id": "jwst",
+          "year": 2022,
+          "title": "Le télescope James Webb",
+          "summary": "Un miroir doré de 6,5 m regarde les premières galaxies de l'Univers en infrarouge.",
+          "description": "Lancé le 25 décembre 2021 par une fusée Ariane 5, le télescope James Webb publie ses premières images en juillet 2022. Il observe des galaxies formées quelques centaines de millions d'années après le Big Bang et analyse l'atmosphère d'exoplanètes.",
+          "visual": "🔭",
+          "alt": "Un télescope pointé vers le ciel",
+          "future": false
+        },
+        {
+          "id": "observatoire-lunaire",
+          "year": 2044,
+          "title": "Le radiotélescope de la face cachée",
+          "summary": "Souvenir du futur : une antenne installée dans un cratère lunaire, à l'abri du bruit radio terrestre.",
+          "description": "Assemblé par des robots pilotés depuis une vingtaine de pays, l'observatoire écoute « l'âge sombre » de l'Univers, avant les premières étoiles. Ses données sont publiées en accès libre et copiées sur des milliers de serveurs universitaires et personnels.",
+          "visual": "🌕",
+          "alt": "La Lune pleine",
+          "future": true
+        }
+      ]
+    },
+    {
+      "id": "climat",
+      "name": "Climat & énergie",
+      "icon": "🌍",
+      "color": "#7ee0a1",
+      "intro": "Reverdir le Sahel, réparer la couche d'ozone, apprivoiser le Soleil : l'Humanité qui se rattrape.",
+      "exhibits": [
+        {
+          "id": "grande-muraille-verte",
+          "year": 2007,
+          "title": "La Grande Muraille verte",
+          "summary": "Onze pays, du Sénégal à Djibouti, s'engagent à restaurer une bande de terres de 8 000 km.",
+          "description": "Lancée en 2007 par l'Union africaine, l'initiative vise à freiner la désertification au sud du Sahara. Son Agence panafricaine a son siège à Nouakchott, en Mauritanie. Au-delà des arbres, elle mise sur des jardins, des pâturages et des emplois locaux.",
+          "visual": "🌳",
+          "alt": "Un arbre vert",
+          "future": false
+        },
+        {
+          "id": "accord-de-paris",
+          "year": 2015,
+          "title": "L'Accord de Paris",
+          "summary": "Pour la première fois, presque tous les pays du monde s'engagent à limiter le réchauffement.",
+          "description": "Adopté à la COP21 en décembre 2015, l'accord fixe l'objectif de contenir le réchauffement bien en dessous de 2 °C, et si possible à 1,5 °C. Chaque pays y présente ses propres engagements, révisés tous les cinq ans.",
+          "visual": "🤝",
+          "alt": "Deux mains qui se serrent",
+          "future": false
+        },
+        {
+          "id": "ozone",
+          "year": 2016,
+          "title": "La couche d'ozone se répare",
+          "summary": "Les scientifiques confirment que le trou d'ozone antarctique commence à se refermer.",
+          "description": "En 2016, une étude montre les premiers signes de guérison de la couche d'ozone, trente ans après l'interdiction des CFC par le Protocole de Montréal. La preuve qu'un accord international peut réparer un problème environnemental planétaire.",
+          "visual": "🛡️",
+          "alt": "Un bouclier protecteur",
+          "future": false
+        },
+        {
+          "id": "fusion",
+          "year": 2022,
+          "title": "Le gain énergétique en fusion",
+          "summary": "Une expérience de fusion nucléaire produit plus d'énergie que celle reçue par le combustible.",
+          "description": "En décembre 2022, le National Ignition Facility (États-Unis) atteint l'« ignition » : 192 lasers compriment une capsule d'hydrogène qui libère plus d'énergie que les lasers n'en ont apporté. Une étape scientifique majeure, encore loin d'une centrale.",
+          "visual": "☀️",
+          "alt": "Un soleil",
+          "future": false
+        },
+        {
+          "id": "sahel-reverdi",
+          "year": 2042,
+          "title": "Le Sahel reverdi",
+          "summary": "Souvenir du futur : la Grande Muraille verte atteint ses 100 millions d'hectares restaurés.",
+          "description": "Les images satellites le confirment : une ceinture verte traverse le continent. Le succès tient moins aux arbres plantés qu'aux savoirs partagés entre villages, de pair à pair, par des réseaux de radio et de téléphones locaux qui fonctionnent sans Internet.",
+          "visual": "🌾",
+          "alt": "Des épis de céréales",
+          "future": true
+        }
+      ]
+    },
+    {
+      "id": "numerique",
+      "name": "IA & numérique",
+      "icon": "🤖",
+      "color": "#c9a7ff",
+      "intro": "Le téléphone dans chaque poche, des machines qui apprennent, et un web qui se passe de centre.",
+      "exhibits": [
+        {
+          "id": "smartphone",
+          "year": 2007,
+          "title": "Le smartphone tactile",
+          "summary": "Un écran tactile, Internet et des applications : l'ordinateur tient dans la poche.",
+          "description": "Le lancement de l'iPhone en 2007, puis d'Android en 2008, popularise le smartphone tactile. Quinze ans plus tard, plus de la moitié de l'Humanité accède à Internet surtout depuis un téléphone.",
+          "visual": "📲",
+          "alt": "Un smartphone",
+          "future": false
+        },
+        {
+          "id": "alphago",
+          "year": 2016,
+          "title": "AlphaGo bat un champion de go",
+          "summary": "Une IA bat Lee Sedol au jeu de go, réputé trop intuitif pour les machines.",
+          "description": "En mars 2016, AlphaGo de DeepMind gagne 4 parties sur 5 contre Lee Sedol. Son « coup 37 » surprend les experts. L'événement marque l'arrivée de l'apprentissage profond combiné à l'apprentissage par renforcement.",
+          "visual": "⚫",
+          "alt": "Une pierre noire de jeu de go",
+          "future": false
+        },
+        {
+          "id": "alphafold",
+          "year": 2020,
+          "title": "AlphaFold et le repliement des protéines",
+          "summary": "Une IA prédit la forme 3D des protéines, un problème ouvert depuis 50 ans.",
+          "description": "Au concours CASP14 de 2020, AlphaFold 2 prédit la structure des protéines avec une précision proche de l'expérience. Plus de 200 millions de structures sont ensuite publiées en accès libre. Demis Hassabis et John Jumper reçoivent le prix Nobel de chimie 2024.",
+          "visual": "🧩",
+          "alt": "Une pièce de puzzle",
+          "future": false
+        },
+        {
+          "id": "ia-conversationnelle",
+          "year": 2022,
+          "title": "L'IA conversationnelle grand public",
+          "summary": "Des assistants capables de dialoguer en langage naturel arrivent chez des centaines de millions de personnes.",
+          "description": "À partir de fin 2022, les grands modèles de langage deviennent accessibles à tous via une simple fenêtre de discussion. Ils posent aussi de nouvelles questions : fiabilité, énergie, emploi, et qui contrôle ces outils.",
+          "visual": "💬",
+          "alt": "Une bulle de dialogue",
+          "future": false
+        },
+        {
+          "id": "web-local-first",
+          "year": 2036,
+          "title": "Le web local d'abord",
+          "summary": "Souvenir du futur : la plupart des applications gardent vos données chez vous et se synchronisent de pair à pair.",
+          "description": "Après plusieurs grandes pannes de centres de données, les applications « local-first » deviennent la norme : chacun garde sa copie, les appareils se synchronisent directement, les serveurs ne servent plus qu'à se trouver. Ce musée en est un ancêtre.",
+          "visual": "🕸️",
+          "alt": "Une toile de connexions",
+          "future": true
+        }
+      ]
+    },
+    {
+      "id": "quotidien",
+      "name": "Vie quotidienne",
+      "icon": "🏠",
+      "color": "#ffd166",
+      "intro": "Payer par SMS, s'éclairer pour presque rien, apprendre à coder sur une carte à 35 dollars.",
+      "exhibits": [
+        {
+          "id": "droits-handicap",
+          "year": 2006,
+          "title": "La Convention sur les droits des personnes handicapées",
+          "summary": "L'ONU reconnaît l'accessibilité comme un droit, pas une faveur.",
+          "description": "Adoptée en décembre 2006, la Convention relative aux droits des personnes handicapées engage les États à rendre accessibles les bâtiments, les transports et l'information, y compris le numérique. Ce musée essaie de suivre son esprit.",
+          "visual": "♿",
+          "alt": "Le symbole international de l'accessibilité",
+          "future": false
+        },
+        {
+          "id": "m-pesa",
+          "year": 2007,
+          "title": "M-Pesa, l'argent par SMS",
+          "summary": "Au Kenya, envoyer de l'argent devient aussi simple qu'envoyer un SMS, sans compte bancaire.",
+          "description": "Lancé en 2007, M-Pesa permet de payer et de transférer de l'argent depuis un simple téléphone. Le paiement mobile s'étend ensuite à toute l'Afrique et donne accès aux services financiers à des dizaines de millions de personnes.",
+          "visual": "💸",
+          "alt": "Des billets qui s'envolent",
+          "future": false
+        },
+        {
+          "id": "raspberry-pi",
+          "year": 2012,
+          "title": "Le Raspberry Pi",
+          "summary": "Un ordinateur complet de la taille d'une carte bancaire, pour 35 dollars.",
+          "description": "Créé par une fondation britannique pour enseigner l'informatique, le Raspberry Pi sort en 2012. Il s'en vend des dizaines de millions et il équipe écoles, labos, stations météo et projets de makers dans le monde entier.",
+          "visual": "🍓",
+          "alt": "Une framboise",
+          "future": false
+        },
+        {
+          "id": "led-bleue",
+          "year": 2014,
+          "title": "La LED bleue et l'éclairage pour tous",
+          "summary": "La LED bleue rend possible la lumière blanche basse consommation.",
+          "description": "Le prix Nobel de physique 2014 récompense Isamu Akasaki, Hiroshi Amano et Shuji Nakamura pour la LED bleue. Combinée à un petit panneau solaire, elle permet d'éclairer des foyers sans réseau électrique pour presque rien.",
+          "visual": "💡",
+          "alt": "Une ampoule allumée",
+          "future": false
+        },
+        {
+          "id": "droit-reparation",
+          "year": 2031,
+          "title": "Le droit universel à la réparation",
+          "summary": "Souvenir du futur : tout objet vendu doit pouvoir être réparé dix ans, avec plans et pièces publics.",
+          "description": "Né d'une coalition de repair cafés, de petits ateliers et de législateurs, ce droit fait de la réparation un métier de quartier. Les plans circulent librement entre ateliers, et la durée de vie moyenne d'un téléphone triple.",
+          "visual": "🔧",
+          "alt": "Une clé à molette",
+          "future": true
+        }
+      ]
+    }
+  ]
+}
