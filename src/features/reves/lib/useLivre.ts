@@ -23,9 +23,9 @@ export type ResultatPartage = { ok: true } | { ok: false; message: string };
 const estAMoi = (mot: MotLivre) => motsLocaux(useMusee.getState().reves).some((m) => memeMot(m, mot));
 
 /**
- * Musée vivant : le livre d'or partagé (Supabase) avec repli local automatique.
+ * Musée vivant : le livre d'or partagé de navigateur à navigateur (P2P, src/p2p/livre.ts), avec repli local automatique.
  * - Lecture des 60 mots les plus récents + compteur ; écoute en direct des nouveaux mots.
- * - Mes mots locaux sont fusionnés SANS doublon (id Supabase, sinon billet + texte + date à 1 min).
+ * - Mes mots locaux sont fusionnés SANS doublon (id du mot partagé, sinon billet + texte + date à 1 min).
  * - Si le livre en ligne échoue ou met plus de 4 s : mode hors ligne (mots de cet appareil seulement).
  * Désabonnement du temps réel au démontage.
  */

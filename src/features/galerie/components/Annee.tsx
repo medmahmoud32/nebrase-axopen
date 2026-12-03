@@ -25,11 +25,11 @@ function Chiffres({ annee }: { annee: number }) {
         {String(annee)
           .split("")
           .map((chiffre, i) => (
-            <span key={i} className="relative inline-block h-[1em] w-[0.62em] overflow-hidden">
+            <span key={i} className="relative inline-block h-[1.1em] w-[0.82em] overflow-hidden">
               <AnimatePresence initial={false} mode="popLayout">
                 <m.span
                   key={chiffre}
-                  className="absolute inset-0"
+                  className="absolute inset-0 text-center"
                   initial={{ y: "100%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
                   exit={{ y: "-100%", opacity: 0 }}

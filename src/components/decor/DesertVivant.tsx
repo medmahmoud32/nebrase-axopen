@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { quandInactif } from "@/lib/inactif";
 
 /** Grains de sable : positions fixes (pas de hasard au rendu → pas d'erreur d'hydratation). */
@@ -37,14 +37,6 @@ const SOUFFLES = [
   [88, 76, 2.4],
 ] as const;
 
-/** Décalage d'une couche selon la souris / l'inclinaison (variables CSS --px et --py, de -1 à 1). */
-const couche = (force: number): CSSProperties => ({
-  transform: `translate3d(calc(var(--px, 0) * ${-force}px), calc(var(--py, 0) * ${-force / 2}px), 0)`,
-});
-
-const MOINS_DE_MOUVEMENT = "(prefers-reduced-motion: reduce)";
-const borne = (v: number) => Math.max(-1, Math.min(1, v));
-
 type Props = {
   /** Photo de fond plein écran (zoom lent, voile chaud), ex. "/accueil/khaima.jpg". Facultative. */
   photo?: string;
@@ -56,8 +48,8 @@ type Props = {
 };
 
 /**
- * Désert vivant (W1 finalisation, A2 Sprint 6) : dunes en parallax (souris, ou inclinaison du
- * téléphone si le navigateur la donne sans autorisation), nuages, sable qui souffle, rayons, grains.
+ * Désert vivant (W1 finalisation, A2 Sprint 6) : dunes immobiles (le parallax à la souris gênait le clic),
+ * nuages, sable qui souffle, rayons, grains.
  * A2 (Sprint 7) : déplacé dans components/decor pour servir à l'accueil ET au choix du guide.
  * Ne dépend d'aucune feature. Le mouvement passe par des variables CSS : aucun re-rendu React.
  * Tout est fixe si le visiteur demande moins d'animations. Décoratif (aria-hidden).
@@ -69,43 +61,7 @@ export function DesertVivant({ photo, soleilLevant = false }: Props) {
   const [vivant, setVivant] = useState(false);
   useEffect(() => quandInactif(() => setVivant(true)), []);
 
-  useEffect(() => {
-    const el = racine.current;
-    if (!el || window.matchMedia(MOINS_DE_MOUVEMENT).matches) return;
-
-    let image = 0;
-    let x = 0;
-    let y = 0;
-    const appliquer = () => {
-      image = 0;
-      el.style.setProperty("--px", x.toFixed(3));
-      el.style.setProperty("--py", y.toFixed(3));
-    };
-    const planifier = () => {
-      if (!image) image = requestAnimationFrame(appliquer);
-    };
-    const souris = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      x = (e.clientX / window.innerWidth) * 2 - 1;
-      y = (e.clientY / window.innerHeight) * 2 - 1;
-      planifier();
-    };
-    // Android : disponible sans autorisation. iOS : on ne demande pas (choix validé), rien ne bouge.
-    const inclinaison = (e: DeviceOrientationEvent) => {
-      if (e.gamma === null || e.beta === null) return;
-      x = borne(e.gamma / 30);
-      y = borne((e.beta - 45) / 30);
-      planifier();
-    };
-
-    window.addEventListener("pointermove", souris, { passive: true });
-    window.addEventListener("deviceorientation", inclinaison);
-    return () => {
-      cancelAnimationFrame(image);
-      window.removeEventListener("pointermove", souris);
-      window.removeEventListener("deviceorientation", inclinaison);
-    };
-  }, []);
+  // Plus de parallax à la souris ni à l'inclinaison : le fond reste immobile pendant qu'on vise un bouton
 
   return (
     <div
@@ -126,7 +82,7 @@ export function DesertVivant({ photo, soleilLevant = false }: Props) {
       ) : null}
 
       {/* Nuages lents (aucun si mouvement réduit : ils restent hors de l'écran) */}
-      <div className="absolute inset-x-0 top-[6%] h-1/3" style={couche(3)}>
+      <div className="absolute inset-x-0 top-[6%] h-1/3">
         {(vivant ? NUAGES : []).map(([haut, duree, delai, echelle]) => (
           <svg
             key={haut}
@@ -151,7 +107,7 @@ export function DesertVivant({ photo, soleilLevant = false }: Props) {
       {/* Soleil et rayons qui respirent */}
       <svg
         className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out"
-        style={couche(6)}
+
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMax slice"
       >
@@ -174,14 +130,14 @@ export function DesertVivant({ photo, soleilLevant = false }: Props) {
             ))}
           </g>
           <circle cx="380" cy="230" r="120" className="fill-lumiere" opacity="0.35" />
-          <circle cx="380" cy="230" r="80" className="fill-sable-clair" />
+          <circle cx="380" cy="230" r="80" className="fill-etoile" />
         </g>
       </svg>
 
       {/* Dunes : plus elles sont proches, plus elles bougent */}
       <svg
         className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out"
-        style={couche(10)}
+
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMax slice"
       >
@@ -192,25 +148,25 @@ export function DesertVivant({ photo, soleilLevant = false }: Props) {
       </svg>
       <svg
         className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out"
-        style={couche(20)}
+
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMax slice"
       >
         <path
           d="M-60 600 C240 560 420 610 700 580 C960 552 1180 600 1500 570 L1500 900 L-60 900 Z"
-          className="fill-or"
-          opacity="0.55"
+          className="fill-ligne"
+          opacity="0.8"
         />
       </svg>
       <svg
         className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out"
-        style={couche(34)}
+
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMax slice"
       >
         <path
           d="M-60 720 C300 680 520 740 820 700 C1080 668 1260 720 1500 690 L1500 940 L-60 940 Z"
-          className="fill-or"
+          className="fill-sable"
         />
         {/* Chemin de lumière et Porte au loin */}
         <polygon points="560,940 980,940 790,488 760,488" className="fill-lumiere" />

@@ -73,7 +73,7 @@ const sauvesTexte = (s: { souvenirsSauves: string[]; missionCommencee: boolean }
 function PastillesSouvenirs() {
   const sauves = useMusee(sauvesTexte).split(",");
   return (
-    <ul aria-label="Souvenirs du futur" className="m-0 grid list-none grid-cols-5 gap-1 p-0">
+    <ul aria-label="Souvenirs du futur" className="m-0 flex list-none flex-wrap gap-1 p-0">
       {FUTUR.map((o) => {
         const sauve = sauves.includes(o.id);
         const pastille = `font-chiffre rounded-full border-2 px-2 py-0.5 text-xs font-bold ${sauve ? "border-encre bg-encre text-sable-clair" : "border-brume bg-sable-clair text-encre-douce"}`;
@@ -116,13 +116,14 @@ export function ListeObjectifs({ compacte = false, pastilles = false }: Props) {
   const objectifs = useObjectifs();
   return (
     <ul className={`m-0 flex list-none flex-col p-0 ${compacte ? "gap-1 text-sm" : "gap-2 text-base"}`}>
-      {objectifs.map((o) => (
+      {objectifs.map((o, i) => (
         <li key={o.id} className="flex items-start gap-2">
+          {/* Étape numérotée (pas un rond vide : ça ressemblait à un bouton radio à cocher) ; ✓ or quand c'est fait */}
           <span
             aria-hidden="true"
-            className={`mt-0.5 grid size-5 flex-none place-items-center rounded-full border-2 text-xs font-bold ${o.fait ? "border-encre bg-encre text-sable-clair" : "border-encre-douce"}`}
+            className={`font-chiffre rounded-bouton mt-0.5 grid size-5 flex-none place-items-center text-xs font-bold ${o.fait ? "bg-or text-nuit" : "bg-encre-douce/20 text-encre-douce"}`}
           >
-            {o.fait ? "✓" : ""}
+            {o.fait ? "✓" : i + 1}
           </span>
           <div>
             {o.libelle}

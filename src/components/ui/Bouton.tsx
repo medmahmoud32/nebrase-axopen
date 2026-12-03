@@ -14,9 +14,9 @@ const base =
 
 const variantes: Record<Variante, string> = {
   // Un seul bouton « principal » par écran (règle du design)
-  principal: "bg-encre text-sable-clair hover:bg-encre-moyenne",
-  secondaire: "border border-encre/35 text-encre hover:bg-encre/5",
-  nuit: "bg-lumiere text-encre font-bold hover:bg-[#ffe09c]",
+  principal: "bg-or text-nuit hover:bg-lumiere",
+  secondaire: "border border-or/60 text-encre hover:bg-or/15",
+  nuit: "bg-lumiere text-nuit font-bold hover:bg-or",
   // Sprint 6 : bouton secondaire sur fond de nuit (mur des rêves)
   "secondaire-nuit": "border border-sable-clair/50 text-sable-clair hover:bg-sable-clair/10",
 };

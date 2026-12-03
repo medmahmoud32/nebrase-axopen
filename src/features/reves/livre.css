@@ -134,6 +134,14 @@
 /* ─── Pages ────────────────────────────────────────────────────────────── */
 
 .livre-page {
+  /* Nuit de la Khaïma : le papier reste crème, son encre reste sombre (le site, lui, est en nuit) */
+  --color-encre: var(--jour-encre);
+  --color-encre-moyenne: var(--jour-encre-moyenne);
+  --color-encre-douce: var(--jour-encre-douce);
+  --color-sable: var(--jour-sable);
+  --color-ligne: var(--jour-ligne);
+  --color-porte: var(--jour-focus);
+  --color-sable-clair: var(--color-papier-creme);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -664,12 +672,18 @@
 .livre-objet {
   min-height: 24rem;
 }
-@media (max-height: 799.98px) {
+@media (max-height: 820px) {
+  /* Écran peu haut (portable à 125-150 % : ~1280×600) : le livre entier tient à l'écran, bouton compris */
+  .livre-objet {
+    --interligne: clamp(1.625rem, 1.25rem + 0.8cqi, 1.875rem);
+  }
   .livre-page {
     min-height: 0;
+    gap: 0.375rem;
+    padding-block: 0.75rem;
   }
   .livre-scene {
-    padding-block: 0.25rem 1.5rem;
+    padding-block: 0.25rem 0.75rem;
   }
 }
 

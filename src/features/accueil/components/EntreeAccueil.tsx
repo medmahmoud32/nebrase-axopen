@@ -104,7 +104,8 @@ export function EntreeAccueil() {
             <m.span aria-hidden="true" variants={lettres} className="inline-block whitespace-nowrap">
               {TITRE.split("").map((c, i) => (
                 <m.span key={i} variants={lettre} className="inline-block">
-                  {c === " " ? " " : c}
+                  {/* Espace insécable : un espace seul dans un inline-block disparaît */}
+                  {c === " " ? " " : c}
                 </m.span>
               ))}
             </m.span>

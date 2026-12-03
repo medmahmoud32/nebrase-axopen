@@ -14,35 +14,41 @@
  */
 @theme {
   /* Fonds */
-  --color-sable: #f3e5c4; /* fond principal */
-  --color-sable-clair: #fbf6ea; /* texte sur encre, socles */
-  --color-papier: #fbf7f0; /* fond du mode simple */
-  --color-dune: #e3c17f; /* sol, dunes */
-  --color-ligne: #d4c4a1; /* séparateurs */
+  --color-sable: #1d2a5e; /* indigo : fond principal */
+  --color-sable-clair: #141e48; /* nuit : cartes, texte sur bouton clair */
+  --color-papier: #141e48; /* fond du mode simple (nuit) */
+  --color-dune: #34448c; /* crépuscule : sol, dunes */
+  --color-ligne: #4656a0; /* séparateurs (décor) */
+
+  /* Nuit de la Khaïma (scène 3D) : étoiles, lumière du passé (cuivre) et du futur (turquoise) */
+  --color-etoile: #fff7e0;
+  --color-cuivre: #c0673a; /* décor uniquement (3,7:1 sur indigo : pas pour du texte) */
+  --color-turquoise: #3fb8af;
+  --color-indigo: #1d2a5e;
 
   /* Accents */
-  --color-or: #d9a441; /* chemin de lumière, progression */
-  --color-lumiere: #ffd36b; /* chemin éclairé, bouton de nuit */
-  --color-porte: #8b5cf6; /* Porte 2026, focus clavier, Mariem */
-  --color-terre: #9a6b2f; /* année secondaire */
+  --color-or: #e9b64a; /* or : accent, bouton principal (10:1 avec la nuit) */
+  --color-lumiere: #f6d27a; /* chemin éclairé, halo */
+  --color-porte: #3fb8af; /* turquoise : Porte 2026, futur, focus clavier (7,8:1 sur nuit) */
+  --color-terre: #e08a5c; /* cuivre clair : année secondaire (5,7:1 sur indigo) */
 
   /* Texte */
-  --color-encre: #0a121d; /* texte principal, bouton principal (contraste 12:1 sur sable) */
-  --color-encre-moyenne: #1c2738; /* paragraphes */
-  --color-encre-douce: #48546a; /* légendes (contraste ≥ 6:1 sur sable) */
+  --color-encre: #f1f4ff; /* texte principal (15,9:1 sur nuit, 12,6:1 sur indigo) */
+  --color-encre-moyenne: #dde3f6; /* paragraphes (10,6:1 sur indigo) */
+  --color-encre-douce: #b9c2e3; /* légendes (7,6:1 sur indigo) */
 
   /* Futur et nuit */
-  --color-brume: #9aa3ad; /* souvenirs effacés */
-  --color-nuit: #0a121d; /* mur des rêves */
-  --color-nuit-texte: #e8dccb; /* texte secondaire sur nuit */
+  --color-brume: #6e7aa8; /* souvenirs effacés */
+  --color-nuit: #141e48; /* mur des rêves */
+  --color-nuit-texte: #f1f4ff; /* texte secondaire sur nuit */
 
   /* Ciel de la scène 3D (US-3.7) : aube 2006 → midi 2026 → couchant 2046 */
-  --color-ciel-aube-haut: #cdb9f2;
-  --color-ciel-aube-bas: #f6e6c8;
-  --color-ciel-midi-haut: #a9c9e8;
-  --color-ciel-midi-bas: #f3e5c4;
-  --color-ciel-couchant-haut: #7b5ad6;
-  --color-ciel-couchant-bas: #f2bb72;
+  --color-ciel-aube-haut: #1f2b66;
+  --color-ciel-aube-bas: #6c6aaa;
+  --color-ciel-midi-haut: #22306c;
+  --color-ciel-midi-bas: #5866a8;
+  --color-ciel-couchant-haut: #1f2b66;
+  --color-ciel-couchant-bas: #1c4e5e;
 
   /* Illustration de Mariem (W8, finalisation) : visage et mains ; melhfa en porte et or */
   --color-peau: #8a5536;
@@ -58,17 +64,18 @@
 
   /* Salles (socles 3D et pastilles) */
   /* Sprint 10 (lot 2) : couleurs intuitives, encre dessus ≥ 4,5:1 ; jamais seules (icône + nom partout) */
-  --color-salle-sante: #e5674f; /* rouge (encre dessus : 4,5:1) */
-  --color-salle-environnement: #6baf72; /* vert (5,4:1) */
-  --color-salle-espace: #a387f5; /* violet (4,8:1) */
-  --color-salle-numerique: #d9a441; /* or (6,2:1) */
-  --color-salle-education: #d98aa3; /* Sprint 10 : Éducation & Société (encre dessus : 5,5:1) */
+  --color-salle-sante: #e58a99; /* nuit dessus : 7,6:1 */
+  --color-salle-environnement: #74c69d; /* nuit dessus : 9,2:1 */
+  --color-salle-espace: #b39dff; /* nuit dessus : 8,2:1 */
+  --color-salle-numerique: #8c9bff; /* IA, nuit dessus : 7,4:1 */
+  --color-salle-education: #e9b64a; /* nuit dessus : 10,1:1 */
 
   /* Polices (auto-hébergées via Fontsource, voir app/layout.tsx) */
   /* Perf : polices chargées par next/font (src/styles/polices.ts), variables posées sur <html> */
   --font-titre: var(--police-titre), system-ui, sans-serif;
   --font-texte: var(--police-texte), system-ui, sans-serif;
-  --font-chiffre: var(--police-space-mono), ui-monospace, monospace;
+  --font-chiffre:
+    var(--police-titre), system-ui, sans-serif; /* années, N°, compteurs : Unbounded, comme les titres */
 
   /* Ombres chaudes (B3, Sprint 6), teinte encre : vitres, cartes, boutons, Dialog.
      Utilisation Tailwind : shadow-vitre-sm, shadow-vitre-md, shadow-vitre-lg */
@@ -89,6 +96,20 @@
    Encre 19,6:1 · encre-douce 7,9:1 dessus. Hors @theme : pas d'utilitaire. */
 :root {
   --color-affiche-fond: #ffffff;
+  /* Texte des fenêtres blanches (thème « Nuit de la Khaïma » : le reste du site est en nuit) */
+  --jour-encre: #0a121d; /* 19,6:1 sur blanc */
+  --jour-encre-moyenne: #1c2738;
+  --jour-encre-douce: #48546a; /* 7,9:1 sur blanc */
+  --jour-sable: #f3e5c4;
+  --jour-ligne: #d4c4a1;
+  --jour-focus: #1f7a73; /* turquoise foncé : focus visible sur blanc (5,3:1) */
+  /* Mode simple : page claire de lecture (palette « jour » d'origine) */
+  --jour-sable-clair: #fbf6ea;
+  --jour-papier: #fbf7f0;
+  --jour-dune: #e3c17f;
+  --jour-terre: #9a6b2f; /* 4,9:1 sur papier */
+  --jour-ciel-haut: #cdb9f2;
+  --jour-ciel-bas: #f6e6c8;
 }
 
 /*

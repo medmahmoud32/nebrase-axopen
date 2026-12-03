@@ -202,7 +202,8 @@ export function PageEcriture({
           {erreur ? `Erreur : ${erreur}` : null}
         </p>
         <p id={ID_COMPTEUR} className="font-chiffre text-encre-douce ml-auto">
-          {texte.length}/{MAX_MOT}
+          {/* Même compte que la validation (espaces du bout ignorés) */}
+          {Array.from(texte.trim()).length}/{MAX_MOT}
         </p>
       </div>
 

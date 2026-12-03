@@ -11,6 +11,12 @@
 }
 
 .billet {
+  /* Nuit de la Khaïma : le billet reste en papier crème, son encre reste sombre (jamais clair sur clair) */
+  --color-encre: var(--jour-encre);
+  --color-encre-moyenne: var(--jour-encre-moyenne);
+  --color-encre-douce: var(--jour-encre-douce);
+  --color-ligne: var(--jour-ligne);
+  --color-porte: var(--jour-focus);
   position: relative;
   display: grid;
   transform-style: preserve-3d;

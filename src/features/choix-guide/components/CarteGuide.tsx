@@ -63,8 +63,8 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
         className={`rounded-vitre bg-sable-clair has-focus-visible:outline-porte court:gap-2 court:p-3 relative flex h-full flex-col gap-3 border-2 p-4 transition-[box-shadow,border-color] duration-200 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 ${
           actif
-            ? "border-porte shadow-[0_0_0_2px_var(--color-porte),0_0_36px_var(--color-lumiere)]"
-            : "border-ligne shadow-vitre-sm hover:shadow-vitre-md"
+            ? "border-or shadow-[0_0_0_2px_var(--color-or),0_0_36px_color-mix(in_srgb,var(--color-or)_45%,transparent)]"
+            : "border-ligne shadow-vitre-sm hover:border-or/60 hover:shadow-vitre-md cursor-pointer"
         }`}
       >
         {/* Couche du fond, derrière la carte (décorative) */}
@@ -75,7 +75,7 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
         />
 
         <label
-          className="court:grid court:grid-cols-[auto_1fr] court:items-center court:gap-x-3 court:gap-y-0.5 court:text-left relative flex cursor-pointer flex-col items-center gap-2 text-center"
+          className="court:grid court:grid-cols-[auto_1fr] court:grid-rows-[auto_auto_1fr_auto] court:items-center court:gap-x-3 court:gap-y-0.5 court:text-left relative flex flex-1 cursor-pointer flex-col items-center gap-2 text-center"
           style={{ transformStyle: "preserve-3d" }}
         >
           <input
@@ -91,7 +91,7 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
             <PortraitGuide guide={g.id} className="court:size-16 size-24 sm:size-28" taille={112} />
           </span>
           <span
-            className="font-titre court:text-xl court:self-end text-2xl font-semibold"
+            className="font-titre court:text-lg court:leading-tight court:self-end text-2xl font-semibold"
             style={{ transform: "translateZ(18px)" }}
           >
             {g.nom}
@@ -102,11 +102,14 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
           <span className="text-encre-moyenne court:col-span-2 court:mt-2 court:text-sm court:leading-snug text-[15px] leading-relaxed">
             {g.presentation}
           </span>
+          {/* Indique clairement que la carte se choisit (le vrai bouton radio est masqué, lu par les lecteurs d'écran) */}
           <span
             aria-hidden="true"
-            className={`font-chiffre court:col-span-2 mt-1 text-sm font-bold ${actif ? "text-encre" : "text-transparent"}`}
+            className={`court:col-span-2 court:self-end rounded-bouton mt-auto inline-flex min-h-9 items-center justify-center gap-1.5 self-stretch border px-3 text-sm font-bold transition-colors ${
+              actif ? "bg-or border-or text-nuit" : "border-or/60 text-encre"
+            }`}
           >
-            ✓ Choisi
+            {actif ? "✓ Choisi" : "Choisir"}
           </span>
         </label>
 

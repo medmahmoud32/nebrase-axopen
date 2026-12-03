@@ -60,7 +60,7 @@ export type Reve = {
   texte: string;
   signature: string;
   /** Musée vivant (champs facultatifs : les anciens mots restent lisibles) */
-  /** Identifiant du mot dans le livre en ligne (Supabase), une fois partagé */
+  /** Identifiant du mot dans le livre partagé (P2P), une fois partagé */
   id?: string;
   billet?: string;
   /** Date de signature (ISO) */

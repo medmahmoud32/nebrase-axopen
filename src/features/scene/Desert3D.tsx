@@ -21,6 +21,7 @@ import { Oeuvres } from "./components/Oeuvres";
 import { Porte } from "./components/Porte";
 import { PorteSortie } from "./components/PorteSortie";
 import { Soleil } from "./components/Soleil";
+import { Etoiles } from "./components/Etoiles";
 import { paletteCiel } from "./lib/ciel";
 import { lireCouleursTokens } from "./lib/couleurs";
 import { LONGUEUR_CHEMIN } from "./lib/chemin";
@@ -45,7 +46,9 @@ export default function Desert3D({ onPret }: { onPret: () => void }) {
     const t = lireCouleursTokens();
     return {
       ...t,
-      duneMoyenne: t.dune.clone().lerp(t.or, 0.5),
+      duneMoyenne: t.dune.clone().lerp(t.brume, 0.2),
+      // Nuit : crêtes indigo éclaircies (pas de brun) ; la lumière chaude les dore avant 2026
+      duneCrete: t.dune.clone().lerp(t.brume, 0.45),
       // Brume du futur, éclaircie vers le sable : horizon et brouillard
       brumeClaire: t.brume.clone().lerp(t.sable, 0.45),
     };
@@ -71,8 +74,10 @@ export default function Desert3D({ onPret }: { onPret: () => void }) {
       <Lumieres c={c} />
 
       <Ciel palette={palette} brume={c.brumeClaire} />
-      <Soleil coeur={c.sableClair} halo={c.lumiere} />
-      <Dunes couleurs={[c.dune, c.duneMoyenne, c.or]} />
+      {/* Nuit de la Khaïma : la lune (même place que le soleil) et le ciel étoilé */}
+      <Soleil coeur={c.etoile} halo={c.lumiere} />
+      <Etoiles couleur={c.etoile} reduit={reduit} />
+      <Dunes couleurs={[c.dune, c.duneMoyenne, c.duneCrete]} />
       <CheminLumiere lumiere={c.lumiere} bord={c.or} />
       <AnneesAuSol eteinte={c.or} allumee={c.lumiere} reduit={reduit} />
       <Porte c={c} />

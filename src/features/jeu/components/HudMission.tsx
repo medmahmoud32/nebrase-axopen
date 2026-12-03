@@ -9,7 +9,7 @@ import { ListeObjectifs } from "./ListeObjectifs";
 const ID_LISTE = "mission-objectifs";
 
 /**
- * J1 : panneau « Mission » à gauche (place du cartel : 4 vitres maximum), REPLIABLE (▾).
+ * J1 : panneau « Mission », REPLIABLE (▾). Sur écran large, la galerie le range sous l'année, à la même largeur.
  * Replié par défaut sur mobile. Score et temps sont dans la pastille du haut.
  */
 export function HudMission() {
@@ -27,7 +27,7 @@ export function HudMission() {
     <Vitre
       as="section"
       aria-label="Mission"
-      className="court:max-h-[calc(100svh-27rem)] pointer-events-auto flex flex-col gap-2 px-4 py-2 sm:absolute sm:top-36 sm:left-8 sm:max-h-[calc(78svh-16rem)] sm:w-80 sm:overflow-y-auto sm:p-4"
+      className="court:max-h-[calc(100svh-26rem)] pointer-events-auto flex flex-col gap-2 px-4 py-2 sm:max-h-[calc(100svh-24rem)] sm:w-0 sm:min-w-full sm:overflow-y-auto sm:p-4"
     >
       <button
         type="button"
@@ -36,7 +36,7 @@ export function HudMission() {
         onClick={() => setOuvert(!ouvert)}
         className="flex min-h-11 w-full items-center justify-between gap-3 text-left"
       >
-        <span className="font-titre text-lg font-semibold">Mission</span>
+        <span className="font-titre text-base font-semibold">Mission</span>
         <span className="font-chiffre flex items-center gap-2 text-sm font-bold">
           {faits}/{objectifs.length}
           <svg

@@ -110,6 +110,7 @@ export function Didacticiel({ onFermer, depuisAide }: Props) {
 
   return (
     <section
+      data-bloque-defilement
       id={ID_VITRE}
       tabIndex={-1}
       aria-labelledby="titre-didacticiel"

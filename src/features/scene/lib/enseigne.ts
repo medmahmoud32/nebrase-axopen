@@ -11,7 +11,7 @@ export function famille(variable: string, repli: string): string {
   const valeur = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
   return valeur ? `${valeur}, ${repli}` : repli;
 }
-const MONO = () => famille("--police-space-mono", 'ui-monospace, "Courier New", monospace');
+const MONO = () => famille("--police-titre", 'system-ui, "Segoe UI", sans-serif');
 const SANS = () => famille("--police-texte", 'system-ui, "Segoe UI", sans-serif');
 const POLICE_ANNEE = () => `700 128px ${MONO()}`;
 const POLICE_SOL = () => `700 120px ${MONO()}`;

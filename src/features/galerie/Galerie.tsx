@@ -21,6 +21,19 @@ import { estEnMission } from "./lib/mission";
 import { useClavier } from "./lib/useClavier";
 import { useDidacticielVu } from "./lib/useSouvenirsSauves";
 
+/** Écran d'au moins 640 px de large : la mission se range sous l'année (sinon au-dessus de la barre) */
+function useEcranLarge() {
+  const [large, setLarge] = useState(false);
+  useEffect(() => {
+    const requete = window.matchMedia("(min-width: 640px)");
+    const lire = () => setLarge(requete.matches);
+    lire();
+    requete.addEventListener("change", lire);
+    return () => requete.removeEventListener("change", lire);
+  }, []);
+  return large;
+}
+
 /**
  * Sprint 10 (lot 2) : morceaux d'interface du mini-jeu (features/jeu), assemblés par la page.
  * Chacun est facultatif : sans eux, la galerie reste celle du mode « défilement ».
@@ -63,6 +76,8 @@ export function Galerie({ scene, guide, jeu }: Props) {
   const viser = useMusee((s) => s.viser);
   const setAnnee = useMusee((s) => s.setAnnee);
   const [histoireOuverte, setHistoireOuverte] = useState(false);
+  const large = useEcranLarge();
+  const mission = jeu?.hud && !enVisite ? jeu.hud : null;
   // U4 : didacticiel au premier passage (hors visite guidée), ou rouvert par « ? Aide »
   const didacticielVu = useDidacticielVu();
   const [aide, setAide] = useState(false);
@@ -131,20 +146,29 @@ export function Galerie({ scene, guide, jeu }: Props) {
 
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 sm:p-8">
         <header className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-wrap items-start gap-2">
-            <Logo onClick={surLogo} />
+          {/* Colonne de gauche : le logo, puis « Mode simple » et « Visite à plusieurs » dessous, même largeur */}
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:grid sm:grid-cols-2 sm:items-stretch">
+            <div className="grid sm:col-span-2">
+              <Logo onClick={surLogo} />
+            </div>
             {/* Mode jeu : le mode simple reste visible (accessibilité), pas seulement dans le Menu */}
             {jeu?.actif ? (
               <Link
                 href={ROUTES.simple}
-                className="vitre rounded-bouton shadow-vitre-sm pointer-events-auto inline-flex min-h-11 items-center px-4 text-sm font-medium underline underline-offset-4"
+                className="vitre text-encre rounded-bouton shadow-vitre-md hover:bg-or/15 pointer-events-auto inline-flex min-h-11 items-center justify-center px-4 text-sm font-medium"
               >
                 Mode simple
               </Link>
             ) : null}
+            {/* Emplacement des boutons ajoutés par la page (visite à plusieurs) : alignés sur la même ligne */}
+            <div id="hud-emplacement" className={jeu?.actif ? "contents" : "contents sm:*:col-span-2"} />
           </div>
-          <div className="flex flex-col items-end gap-2">
-            <Annee />
+          {/* Colonne de droite : l'année, puis la mission dessous, à la largeur de l'année ; la pastille à côté */}
+          <div className="flex flex-col items-end gap-2 xl:flex-row-reverse xl:items-start xl:gap-3">
+            <div className="grid gap-2">
+              <Annee />
+              {large ? mission : null}
+            </div>
             {jeu?.pastille}
           </div>
         </header>
@@ -169,8 +193,10 @@ export function Galerie({ scene, guide, jeu }: Props) {
               }}
               onFermer={fermerCartel}
             />
-          ) : jeu?.hud && !enVisite ? (
-            jeu.hud
+          ) : mission ? (
+            large ? null : (
+              mission
+            )
           ) : auDebut && !enVisite ? (
             <Indice />
           ) : null}

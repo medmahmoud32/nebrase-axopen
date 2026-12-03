@@ -10,9 +10,9 @@
 
 **[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=D5BWiWJ1ntU)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
 
-[Site en ligne](https://musee-2046-brown.vercel.app) · [Bande-annonce (YouTube)](https://www.youtube.com/watch?v=D5BWiWJ1ntU) · [Mode simple (accessible)](https://musee-2046-brown.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Documentation backend](docs/BACKEND.md)
+[Démo AXOPEN, sans serveur](https://medmahmoud32.github.io/nebrase-axopen/) · [Version du sujet national (avec Supabase)](https://musee-2046-brown.vercel.app) · [Bande-annonce (YouTube)](https://www.youtube.com/watch?v=D5BWiWJ1ntU) · [Mode simple (accessible)](https://medmahmoud32.github.io/nebrase-axopen/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Documentation backend](docs/BACKEND.md)
 
-`Next.js 16` · `TypeScript` · `Tailwind CSS v4` · `Zustand` · `React Three Fiber` · `Supabase` · `Vercel`
+`Next.js 16` · `TypeScript` · `Tailwind CSS v4` · `Zustand` · `React Three Fiber` · `Yjs` · `Trystero (WebRTC)` · `GitHub Pages`
 
 </div>
 
@@ -142,6 +142,11 @@ Le seul « coût » restant est porté par une infrastructure publique et gratui
 - `scripts/prefixer-base-path.mjs` + `.github/workflows/pages.yml` : export statique pour GitHub Pages.
 
 ---
+
+> **À lire avant la suite.** Les sections 1 à 12 ci-dessous décrivent le projet du **sujet national** (même front-end),
+> dans sa version d'origine avec **Supabase** et **Vercel**. Dans cette version AXOPEN, **Supabase est retiré** :
+> le livre d'or et la visite à plusieurs passent de navigateur à navigateur, et le site est servi en fichiers statiques
+> par GitHub Pages. Voir « Défi AXOPEN » ci-dessus.
 
 ## Sommaire
 
@@ -346,7 +351,9 @@ Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **c
 
 ---
 
-## 6. Backend : le musée vivant
+## 6. Backend du sujet national : le musée vivant (retiré dans la version AXOPEN)
+
+> Dans cette version, ce backend est remplacé par le P2P : voir « Ce qui a été débranché » en haut de ce fichier.
 
 Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md).
 

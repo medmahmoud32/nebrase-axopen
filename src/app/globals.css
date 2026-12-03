@@ -49,10 +49,11 @@ html[data-taille="tres-grand"] {
 
 /* ───────── Vitres (glassmorphism lisible) ───────── */
 @utility vitre {
-  background: rgb(251 246 234 / 0.66);
+  /* Nuit de la Khaïma : verre sombre (80 % : légendes ≥ 5,2:1 même sur du blanc pur derrière), fin filet or */
+  background: color-mix(in srgb, var(--color-nuit) 80%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgb(255 255 255 / 0.7);
+  border: 1px solid color-mix(in srgb, var(--color-or) 45%, transparent);
   /* B3 (Sprint 6) : échelle d'ombres chaudes des tokens */
   box-shadow: var(--shadow-vitre-md);
   border-radius: var(--radius-vitre);
@@ -81,7 +82,7 @@ html[data-taille="tres-grand"] {
 /* Sans backdrop-filter : fond plein, contraste garanti */
 @supports not (backdrop-filter: blur(1px)) {
   .vitre {
-    background: rgb(251 246 234 / 0.94);
+    background: color-mix(in srgb, var(--color-nuit) 94%, transparent);
   }
   .vitre-nuit {
     background: rgb(10 18 29 / 0.94);
@@ -287,7 +288,13 @@ html[data-taille="tres-grand"] {
    seul l'espace réservé à la toile (padding-top) est imposé, hors couche. */
 @layer components {
   .affiche {
-    /* Fond blanc tout simple ; le texte et les boutons gardent les tokens du site */
+    /* Fond blanc tout simple, texte « jour » (le site est en nuit) */
+    --color-encre: var(--jour-encre);
+    --color-encre-moyenne: var(--jour-encre-moyenne);
+    --color-encre-douce: var(--jour-encre-douce);
+    --color-sable: var(--jour-sable);
+    --color-ligne: var(--jour-ligne);
+    --color-porte: var(--jour-focus);
     --color-sable-clair: var(--color-affiche-fond); /* champs et socles : blancs aussi */
     position: relative; /* repère de la toile ; fixed / absolute (utilitaires) l'emportent */
     background: var(--color-affiche-fond);
@@ -297,7 +304,7 @@ html[data-taille="tres-grand"] {
     box-shadow:
       inset 0 0 0 5px var(--color-sable-clair),
       inset 0 0 0 6px color-mix(in srgb, var(--color-or) 75%, transparent),
-      6px 6px 0 var(--color-porte),
+      6px 6px 0 var(--color-or),
       0 18px 40px -12px color-mix(in srgb, var(--color-encre) 45%, transparent);
   }
   .affiche::before {
@@ -306,7 +313,7 @@ html[data-taille="tres-grand"] {
     inset: 0 0 auto;
     height: 1.25rem;
     border-radius: 2px 2px 0 0;
-    background: repeating-linear-gradient(90deg, var(--color-porte) 0 1.5rem, var(--color-sable) 1.5rem 3rem);
+    background: repeating-linear-gradient(90deg, var(--color-indigo) 0 1.5rem, var(--color-or) 1.5rem 3rem);
     -webkit-mask: radial-gradient(circle at 50% 100%, transparent 0.55rem, black 0.6rem) 0 0 / 1.5rem 100%
       repeat-x;
     mask: radial-gradient(circle at 50% 100%, transparent 0.55rem, black 0.6rem) 0 0 / 1.5rem 100% repeat-x;
@@ -326,4 +333,35 @@ html[data-taille="tres-grand"] {
     opacity: 0;
     transform: translateY(14px) rotate(-0.6deg);
   }
+}
+
+/* ───────── Nuit de la Khaïma ─────────
+   Posé sur une couleur vive (pastilles de salle, or, lumière) : texte nuit, jamais clair (≥ 7:1). */
+:is([class*="bg-salle-"], .bg-or, .bg-lumiere, .bg-turquoise) {
+  --color-encre: var(--color-nuit);
+  --color-encre-moyenne: var(--color-nuit);
+  --color-encre-douce: var(--color-nuit);
+}
+
+/* Pages de lecture (mode simple, fiche d'une œuvre) : claires et très contrastées, texte sombre sur papier,
+   cartes blanches. Le reste du site est en « Nuit de la Khaïma ». */
+.page-claire {
+  --color-encre: var(--jour-encre);
+  --color-encre-moyenne: var(--jour-encre-moyenne);
+  --color-encre-douce: var(--jour-encre-douce);
+  --color-sable: var(--jour-sable);
+  --color-sable-clair: var(--jour-sable-clair);
+  --color-papier: var(--jour-papier);
+  --color-ligne: var(--jour-ligne);
+  --color-dune: var(--jour-dune);
+  --color-terre: var(--jour-terre);
+  --color-porte: var(--jour-focus);
+  --color-ciel-aube-haut: var(--jour-ciel-haut);
+  --color-ciel-aube-bas: var(--jour-ciel-bas);
+}
+/* Une vitre sombre posée sur une page claire garde un texte clair (jamais sombre sur sombre) */
+.page-claire :is(.vitre, .vitre-nuit) {
+  --color-encre: var(--color-nuit-texte);
+  --color-encre-moyenne: var(--color-nuit-texte);
+  --color-encre-douce: var(--color-nuit-texte);
 }

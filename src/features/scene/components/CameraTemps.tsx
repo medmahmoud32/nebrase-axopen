@@ -153,6 +153,24 @@ export function CameraTemps() {
     };
   }, [scroll]);
 
+  // Une fenêtre non modale est ouverte (cartel, didacticiel, visite à plusieurs : [data-bloque-defilement]) :
+  // la molette et le doigt ne font plus voyager dans le temps tant qu'elle n'est pas fermée.
+  // Les trajets programmés (← →, frise, suivre le guide) passent toujours : scrollTo marche sans overflow.
+  useEffect(() => {
+    const el = scroll.el;
+    const appliquer = () => {
+      const bloque = document.querySelector("[data-bloque-defilement]") !== null;
+      el.style.setProperty("overflow-y", bloque ? "hidden" : "auto");
+    };
+    appliquer();
+    const observateur = new MutationObserver(appliquer);
+    observateur.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observateur.disconnect();
+      el.style.setProperty("overflow-y", "auto");
+    };
+  }, [scroll]);
+
   // W3 : glisser horizontalement (souris ou doigt) pour regarder autour, retour au centre au relâchement.
   // Le défilement vertical reste celui du conteneur (touch-action: pan-y).
   useEffect(() => {

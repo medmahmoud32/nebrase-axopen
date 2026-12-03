@@ -50,7 +50,7 @@ export function ChoixGuide() {
   };
 
   return (
-    <main id="contenu" className="court:py-4 relative min-h-svh overflow-hidden p-3 sm:p-8">
+    <main id="contenu" className="court:py-3 relative min-h-svh overflow-hidden p-3 sm:p-8">
       {/* A2 (Sprint 7) : même décor vivant que l'accueil (parallax, nuages, sable, rayons) */}
       <DesertVivant />
 
@@ -71,10 +71,10 @@ export function ChoixGuide() {
         <Vitre
           as="section"
           aria-labelledby="titre-choix"
-          className="court:mt-3 court:gap-3 court:p-5 relative mx-auto mt-4 flex max-w-[1100px] flex-col gap-5 p-4 sm:mt-8 sm:p-8"
+          className="court:mt-2 court:gap-2 court:px-5 court:py-3 relative mx-auto mt-4 flex max-w-[1100px] flex-col gap-5 p-4 sm:mt-8 sm:p-8"
         >
           <div className="flex flex-col gap-1 text-center">
-            <h1 id="titre-choix" className="font-titre court:text-4xl text-3xl font-semibold sm:text-5xl">
+            <h1 id="titre-choix" className="font-titre court:text-2xl text-3xl font-semibold sm:text-5xl">
               Choisissez votre guide
             </h1>
             <p className="text-encre-moyenne court:text-base sm:text-lg">
@@ -110,7 +110,7 @@ export function ChoixGuide() {
               initial="cache"
               animate="visible"
               variants={cascade}
-              className="m-0 -mx-1 flex snap-x snap-mandatory list-none gap-3 overflow-x-auto p-1 pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4"
+              className="court:pb-1 m-0 -mx-1 flex snap-x snap-mandatory list-none gap-3 overflow-x-auto p-1 pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4"
             >
               {/* A3 (Sprint 7) : cartes en 3D (inclinaison, couches, halo) ; même radiogroup accessible */}
               {GUIDES.map((g) => (

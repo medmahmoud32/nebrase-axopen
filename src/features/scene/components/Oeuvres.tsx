@@ -1,10 +1,11 @@
-import { useMemo } from "react";
+import { Projecteur } from "./Projecteur";
+import { Fragment, useMemo } from "react";
 import { Color } from "three";
 import { OEUVRES, trouverOeuvre } from "@/lib/oeuvres";
 import { SALLES } from "@/lib/salles";
 import { useMusee } from "@/store";
 import { couleurSalle, type CouleursScene } from "../lib/couleurs";
-import { MODE_NAVIGATION, placerOeuvres } from "../lib/layout";
+import { ECHELLE_STAND, MODE_NAVIGATION, placerOeuvres } from "../lib/layout";
 import { usePrefereMoinsDeMouvement } from "../lib/mouvement";
 import { Oeuvre } from "./Oeuvre";
 
@@ -46,23 +47,30 @@ export function Oeuvres({ couleurs }: { couleurs: CouleursScene }) {
       {PLACEMENTS.map((p) => {
         const efface = p.oeuvre.futur && !sauves.includes(p.oeuvre.id);
         return (
-          <Oeuvre
-            key={p.oeuvre.id}
-            placement={p}
-            couleurSalle={efface ? gris : couleurSalle(couleurs, p.oeuvre.salle)}
-            couleurPlateau={efface ? gris : couleurs.sableClair}
-            couleursPlaque={couleursPlaque}
-            couleursEnseigne={{
-              fond: efface ? gris : couleurSalle(couleurs, p.oeuvre.salle),
-              encre: couleurs.encre,
-            }}
-            teinteImage={efface ? gris : BLANC}
-            efface={efface}
-            attenue={salleChoisie !== null && p.oeuvre.salle !== salleChoisie}
-            arche={p.oeuvre.salle === salleChoisie ? `Salle ${SALLES[p.oeuvre.salle].nom}` : null}
-            reduit={reduit}
-            onChoisir={choisir}
-          />
+          <Fragment key={p.oeuvre.id}>
+            {/* Nuit de la Khaïma : projecteur au-dessus de la vitrine (pas sur les souvenirs effacés) */}
+            {efface ? null : (
+              <group position={p.position} scale={ECHELLE_STAND}>
+                <Projecteur c={couleurs} />
+              </group>
+            )}
+            <Oeuvre
+              placement={p}
+              couleurSalle={efface ? gris : couleurSalle(couleurs, p.oeuvre.salle)}
+              couleurPlateau={efface ? gris : couleurs.etoile}
+              couleursPlaque={couleursPlaque}
+              couleursEnseigne={{
+                fond: efface ? gris : couleurSalle(couleurs, p.oeuvre.salle),
+                encre: couleurs.nuit,
+              }}
+              teinteImage={efface ? gris : BLANC}
+              efface={efface}
+              attenue={salleChoisie !== null && p.oeuvre.salle !== salleChoisie}
+              arche={p.oeuvre.salle === salleChoisie ? `Salle ${SALLES[p.oeuvre.salle].nom}` : null}
+              reduit={reduit}
+              onChoisir={choisir}
+            />
+          </Fragment>
         );
       })}
     </group>

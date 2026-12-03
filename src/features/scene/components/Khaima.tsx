@@ -33,7 +33,7 @@ export function Khaima({ c }: { c: CouleursScene }) {
       <group position-y={HAUTEUR_BORD + HAUTEUR_TOIT / 2} scale={[demiL, 1, demiP]}>
         <mesh rotation-y={Math.PI / 4}>
           <coneGeometry args={[Math.SQRT2, HAUTEUR_TOIT, 4, 1, true]} />
-          <meshLambertMaterial color={c.sableClair} side={DoubleSide} flatShading />
+          <meshLambertMaterial color={c.etoile} side={DoubleSide} flatShading />
         </mesh>
       </group>
 

@@ -45,7 +45,7 @@ export function FicheOeuvre({ oeuvre }: { oeuvre: Oeuvre }) {
   ];
 
   return (
-    <div className="bg-papier text-encre min-h-svh">
+    <div className="page-claire bg-papier text-encre min-h-svh">
       <BarreLecture />
       <div className="court:gap-4 court:py-5 mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-8 sm:px-8 sm:py-12">
         <header className="flex flex-wrap items-center justify-between gap-4">

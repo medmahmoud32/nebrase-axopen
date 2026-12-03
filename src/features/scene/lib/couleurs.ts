@@ -30,6 +30,12 @@ const CLASSES_TOKENS = {
   salleEducation: "text-salle-education",
   // Sprint 10 (lot 2) : avatar du mini-jeu
   peau: "text-peau",
+  // Nuit de la Khaïma : étoiles, nuit, lumière chaude du passé (cuivre), froide du futur (turquoise)
+  etoile: "text-etoile",
+  nuit: "text-nuit",
+  cuivre: "text-cuivre",
+  turquoise: "text-turquoise",
+  indigo: "text-indigo",
 } as const;
 
 export type CouleursScene = Record<keyof typeof CLASSES_TOKENS, Color>;

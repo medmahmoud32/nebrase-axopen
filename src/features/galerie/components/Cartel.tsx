@@ -1,6 +1,11 @@
+"use client";
+
+import { useRef } from "react";
 import { Bouton, BoutonEcouter, IconeFermer, IconeSalle, ImageOeuvre } from "@/components/ui";
 import { numero, SALLES, texteAudio } from "@/lib/oeuvres";
 import type { Oeuvre } from "@/lib/types";
+import { useClicExterieur } from "@/lib/useClicExterieur";
+import { useMusee } from "@/store";
 import { ID_BOUTON_HISTOIRE } from "../lib/useClavier";
 
 type Props = {
@@ -13,10 +18,15 @@ type Props = {
 
 /** US-2.5 : petit cartel de l'œuvre ouverte. À gauche sur desktop, au-dessus de la barre sur mobile. */
 export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
+  const cadre = useRef<HTMLElement>(null);
+  // Clic en dehors : on ferme sans déplacer le focus (le visiteur vient de cliquer ailleurs, il y reste)
+  useClicExterieur(cadre, !masque, () => useMusee.getState().ouvrir(null));
   return (
     <section
+      ref={cadre}
+      data-bloque-defilement
       aria-labelledby="titre-cartel"
-      className={`affiche pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-32 sm:left-8 sm:w-96 sm:p-6 ${masque ? "invisible" : ""}`}
+      className={`affiche court:top-40 court:gap-2 court:p-4 pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-44 sm:left-8 sm:w-96 sm:p-6 ${masque ? "invisible" : ""}`}
     >
       <div className="flex items-center justify-between gap-2">
         <p className="font-chiffre text-encre-douce flex flex-wrap items-center gap-x-3 text-xs sm:text-[13px]">
@@ -50,7 +60,7 @@ export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
             {oeuvre.annee}
             {oeuvre.futur ? <span className="font-texte font-medium"> · Souvenir du futur</span> : null}
           </p>
-          <h2 id="titre-cartel" className="font-titre text-[24px] leading-tight font-semibold sm:text-[28px]">
+          <h2 id="titre-cartel" className="font-titre text-xl leading-tight font-semibold sm:text-[22px]">
             {oeuvre.titre}
           </h2>
         </div>

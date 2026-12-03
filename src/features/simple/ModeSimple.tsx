@@ -84,7 +84,7 @@ export function ModeSimple() {
   };
 
   return (
-    <div className="bg-papier text-encre min-h-svh">
+    <div className="page-claire bg-papier text-encre min-h-svh">
       <BarreLecture />
       <EnteteAube>
         <header className="mx-auto flex max-w-[1040px] flex-col gap-2 px-4 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-24">
