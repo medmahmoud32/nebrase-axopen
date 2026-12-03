@@ -1,17 +1,16 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Reve } from "@/lib/types";
 import { useMusee } from "@/store";
-import { obtenirClient } from "./supabase";
 
 /**
  * Musée vivant : TOUTE lecture / écriture du livre d'or passe par cette interface.
- * - « enLigne » : Supabase (table public.signatures, RLS : lecture des mots visibles, ajout public).
+ * - « enLigne » (défi « Débranchez le serveur ! ») : livre partagé DE PAIR À PAIR, sans serveur
+ *   (document Yjs synchronisé entre navigateurs via WebRTC, copie locale dans IndexedDB : src/p2p/livre.ts).
  * - « locale » : le store (localStorage), comme avant.
- * Repli automatique : si Supabase n'est pas configuré, échoue ou met plus de 4 s, on passe en local.
+ * Repli automatique : si le P2P ne peut pas démarrer (WebRTC ou IndexedDB indisponibles), on passe en local.
  * Les textes sont affichés tels quels par React (échappés) : jamais de dangerouslySetInnerHTML.
  */
 export type MotLivre = {
-  /** id Supabase, ou « local-… » pour un mot jamais partagé */
+  /** identifiant unique (UUID) du mot partagé, ou « local-… » pour un mot jamais partagé */
   id: string;
   texte: string;
   prenom: string;
@@ -38,108 +37,15 @@ export interface StockageLivre {
 }
 
 export const LIMITE_MOTS = 60;
-const DELAI_MS = 4000;
-const COLONNES = "id, created_at, texte, prenom, billet, guide, mission_accomplie, score, rang";
-
-type Ligne = {
-  id: string | number;
-  created_at: string;
-  texte: string | null;
-  prenom: string | null;
-  billet: string | null;
-  guide: string | null;
-  mission_accomplie: boolean | null;
-  score: number | null;
-  rang: string | null;
-};
 
 const propre = (texte: string | null | undefined) => (texte ?? "").replace(/\s+/g, " ").trim();
 
-const versMot = (l: Ligne): MotLivre => ({
-  id: String(l.id),
-  texte: propre(l.texte),
-  prenom: propre(l.prenom),
-  billet: l.billet,
-  date: l.created_at,
-  guide: l.guide,
-  missionAccomplie: Boolean(l.mission_accomplie),
-  rang: l.rang,
-  score: l.score ?? 0,
-});
-
-/** Délai maximal : au-delà de 4 s, on considère le livre en ligne indisponible */
-function avecDelai<T>(operation: PromiseLike<T>): Promise<T> {
-  return new Promise<T>((resoudre, rejeter) => {
-    const minuterie = setTimeout(() => rejeter(new Error("Le livre en ligne ne répond pas.")), DELAI_MS);
-    Promise.resolve(operation).then(
-      (valeur) => {
-        clearTimeout(minuterie);
-        resoudre(valeur);
-      },
-      (erreur: unknown) => {
-        clearTimeout(minuterie);
-        rejeter(erreur);
-      },
-    );
-  });
-}
-
-/** Message d'erreur lisible (les erreurs du trigger anti-spam sont déjà en français) */
+/** Message d'erreur lisible (erreurs du livre P2P, déjà en français) */
 export function messageErreur(erreur: unknown): string {
   if (erreur && typeof erreur === "object" && "message" in erreur && typeof erreur.message === "string") {
     return erreur.message;
   }
   return "Le livre en ligne est indisponible.";
-}
-
-function stockageEnLigne(client: SupabaseClient): StockageLivre {
-  return {
-    enLigne: true,
-    async lire() {
-      const requete = client
-        .from("signatures")
-        .select(COLONNES)
-        .order("created_at", { ascending: false })
-        .limit(LIMITE_MOTS);
-      const { data, error } = await avecDelai(requete);
-      if (error) throw error;
-      return ((data ?? []) as Ligne[]).map(versMot);
-    },
-    async compter() {
-      const { data, error } = await avecDelai(client.rpc("compter_signatures"));
-      if (error) throw error;
-      return Number(data) || 0;
-    },
-    async ajouter(mot) {
-      const requete = client
-        .from("signatures")
-        .insert({
-          texte: propre(mot.texte),
-          prenom: propre(mot.prenom) || null,
-          billet: mot.billet,
-          guide: mot.guide,
-          mission_accomplie: mot.missionAccomplie,
-          score: mot.score,
-          rang: mot.rang,
-        })
-        .select(COLONNES)
-        .single();
-      const { data, error } = await avecDelai(requete);
-      if (error) throw error;
-      return versMot(data as Ligne);
-    },
-    ecouter(rappel) {
-      const canal = client
-        .channel("livre-2046")
-        .on("postgres_changes", { event: "INSERT", schema: "public", table: "signatures" }, (charge) => {
-          rappel(versMot(charge.new as Ligne));
-        })
-        .subscribe();
-      return () => {
-        void client.removeChannel(canal);
-      };
-    },
-  };
 }
 
 /** Mots du store, au format du livre (les plus récents d'abord) */
@@ -168,10 +74,14 @@ export const stockageLocal: StockageLivre = {
   ecouter: () => () => {},
 };
 
-/** Stockage à utiliser : en ligne si possible, local sinon (variables absentes, client indisponible) */
+/** Stockage à utiliser : le livre P2P (chargé à la demande), local s'il ne peut pas démarrer */
 export async function obtenirStockage(): Promise<StockageLivre> {
-  const client = await obtenirClient();
-  return client ? stockageEnLigne(client) : stockageLocal;
+  try {
+    const { stockageP2P } = await import("@/p2p/livre");
+    return await stockageP2P();
+  } catch {
+    return stockageLocal;
+  }
 }
 
 /**

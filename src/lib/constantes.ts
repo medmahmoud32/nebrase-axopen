@@ -11,8 +11,6 @@ export const ROUTES = {
   simple: "/simple/",
   /** Sprint 6 (C1) : « Choisissez votre guide » */
   choixGuide: "/guide/",
-  /** Musée vivant : bureau du conservateur (réservé, absent des menus, non indexé) */
-  admin: "/admin/",
   /** W6 (finalisation) : une page par œuvre, pré-générée (export statique) */
   oeuvre: (id: string) => `/oeuvre/${id}/`,
 } as const;

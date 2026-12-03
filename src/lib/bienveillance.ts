@@ -1,6 +1,7 @@
 /**
  * Filtre simple de mots grossiers (français), côté client, avant d'envoyer un mot au livre d'or.
- * Volontairement court : la vraie modération reste celle du conservateur (bureau /admin).
+ * Volontairement court. Sans serveur (défi P2P), il n'y a pas de conservateur : chaque navigateur applique
+ * aussi ce filtre aux mots REÇUS des autres visiteurs avant de les afficher (src/p2p/livre.ts).
  * Comparaison sans accents ni majuscules, sur des mots entiers (pas de faux positifs dans « Sahel »…).
  */
 const MOTS = [
