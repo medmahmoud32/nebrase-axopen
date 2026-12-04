@@ -10,7 +10,7 @@
 
 **[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=D5BWiWJ1ntU)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
 
-[Démo AXOPEN, sans serveur](https://medmahmoud32.github.io/nebrase-axopen/) · [Version du sujet national (avec Supabase)](https://musee-2046-brown.vercel.app) · [Bande-annonce (YouTube)](https://www.youtube.com/watch?v=D5BWiWJ1ntU) · [Mode simple (accessible)](https://medmahmoud32.github.io/nebrase-axopen/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Documentation backend](docs/BACKEND.md)
+[Démo AXOPEN, sans serveur](https://medmahmoud32.github.io/nebrase-axopen/) · [Version du sujet national (avec Supabase)](https://musee-2046-brown.vercel.app) · [Bande-annonce (YouTube)](https://www.youtube.com/watch?v=D5BWiWJ1ntU) · [Mode simple (accessible)](https://medmahmoud32.github.io/nebrase-axopen/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Documentation du backend national](https://github.com/Ahmedyahya12/musee-2046/blob/master/docs/BACKEND.md)
 
 `Next.js 16` · `TypeScript` · `Tailwind CSS v4` · `Zustand` · `React Three Fiber` · `Yjs` · `Trystero (WebRTC)` · `GitHub Pages`
 
@@ -363,7 +363,7 @@ Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **c
 
 > Dans cette version, ce backend est remplacé par le P2P : voir « Ce qui a été débranché » en haut de ce fichier.
 
-Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md).
+Détails complets dans [`docs/BACKEND.md` du dépôt de l'équipe](https://github.com/Ahmedyahya12/musee-2046/blob/master/docs/BACKEND.md).
 
 ### Pourquoi Supabase
 

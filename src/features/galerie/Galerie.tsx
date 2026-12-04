@@ -21,11 +21,12 @@ import { estEnMission } from "./lib/mission";
 import { useClavier } from "./lib/useClavier";
 import { useDidacticielVu } from "./lib/useSouvenirsSauves";
 
-/** Écran d'au moins 640 px de large : la mission se range sous l'année (sinon au-dessus de la barre) */
+/** Écran d'au moins 640 px de large et assez haut : la mission se range sous l'année (sinon au-dessus de la barre,
+ *  repliée ; c'est aussi le cas d'un téléphone tenu à l'horizontale, trop peu haut pour une colonne) */
 function useEcranLarge() {
   const [large, setLarge] = useState(false);
   useEffect(() => {
-    const requete = window.matchMedia("(min-width: 640px)");
+    const requete = window.matchMedia("(min-width: 640px) and (min-height: 501px)");
     const lire = () => setLarge(requete.matches);
     lire();
     requete.addEventListener("change", lire);
@@ -144,11 +145,11 @@ export function Galerie({ scene, guide, jeu }: Props) {
       {scene}
       <Annonce />
 
-      <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 sm:p-8">
+      <div className="bas:gap-1 bas:p-2 pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 sm:p-8">
         <header className="flex items-start justify-between gap-4">
           {/* Colonne de gauche : le logo, puis « Mode simple » et « Visite à plusieurs » dessous, même largeur */}
-          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:grid sm:grid-cols-2 sm:items-stretch">
-            <div className="grid sm:col-span-2">
+          <div className="bas:flex bas:items-center flex min-w-0 flex-wrap items-center gap-2 sm:grid sm:grid-cols-2 sm:items-stretch">
+            <div className="bas:flex-none grid sm:col-span-2">
               <Logo onClick={surLogo} />
             </div>
             {/* Mode jeu : le mode simple reste visible (accessibilité), pas seulement dans le Menu */}
@@ -164,7 +165,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
             <div id="hud-emplacement" className={jeu?.actif ? "contents" : "contents sm:*:col-span-2"} />
           </div>
           {/* Colonne de droite : l'année, puis la mission dessous, à la largeur de l'année ; la pastille à côté */}
-          <div className="flex flex-col items-end gap-2 xl:flex-row-reverse xl:items-start xl:gap-3">
+          <div className="bas:gap-1 flex flex-col items-end gap-2 xl:flex-row-reverse xl:items-start xl:gap-3">
             <div className="grid gap-2">
               <Annee />
               {large ? mission : null}
@@ -178,7 +179,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
           <ToastSouvenir />
         </div>
 
-        <div className="flex flex-col gap-2 sm:gap-4">
+        <div className="bas:gap-1 flex flex-col gap-2 sm:gap-4">
           {guide}
           {didacticiel ? (
             <Didacticiel onFermer={fermerDidacticiel} depuisAide={aide} />

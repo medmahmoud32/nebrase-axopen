@@ -6,7 +6,7 @@ import type { Marche } from "@/store/sliceJeu";
 import { allerAuStand, toucheIgnoree } from "../lib/marche";
 
 const classeBouton =
-  "jeu-bouton-marche bg-sable-clair/85 border-or/60 shadow-vitre-sm hover:bg-or/20 pointer-events-auto grid size-12 place-items-center rounded-full border text-encre";
+  "jeu-bouton-marche bg-sable-clair/85 border-or/60 shadow-vitre-sm hover:bg-or/20 pointer-events-auto grid size-12 place-items-center bas:size-11 rounded-full border text-encre";
 
 const arreter = () => useMusee.getState().marcher(0);
 
@@ -102,7 +102,7 @@ export function CommandesMarche() {
   }, []);
 
   return (
-    <div role="group" aria-label="Se déplacer" className="grid grid-cols-2 gap-2">
+    <div role="group" aria-label="Se déplacer" className="bas:grid-cols-4 grid grid-cols-2 gap-2">
       <BoutonMarche sens={1} nom="Avancer (maintenir)">
         <Fleche d="M6 15l6-6 6 6" />
       </BoutonMarche>

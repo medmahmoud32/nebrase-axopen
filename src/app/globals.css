@@ -8,6 +8,14 @@
   }
 }
 
+/* Téléphone tenu à l'horizontale (écran très peu haut) : le musée passe en une seule rangée en haut et en bas.
+   Déclaré après « court » pour l'emporter sur lui. */
+@custom-variant bas {
+  @media (max-height: 500px) {
+    @slot;
+  }
+}
+
 html {
   background: var(--color-sable);
   color: var(--color-encre);

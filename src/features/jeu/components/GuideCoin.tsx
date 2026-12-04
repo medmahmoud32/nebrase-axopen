@@ -124,7 +124,7 @@ export function GuideCoin() {
     );
 
   return (
-    <div className="flex max-w-44 flex-col items-start gap-1.5 sm:max-w-72">
+    <div className="bas:max-w-96 bas:flex-row-reverse bas:items-end flex max-w-44 flex-col items-start gap-1.5 sm:max-w-72">
       <p
         aria-live="polite"
         className="jeu-bulle bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto border px-2.5 py-1.5 text-sm leading-snug font-medium"
@@ -138,7 +138,7 @@ export function GuideCoin() {
           </>
         )}
       </p>
-      <PortraitGuide guide={guide} className="size-14 flex-none sm:size-[72px]" />
+      <PortraitGuide guide={guide} className="bas:size-11 size-14 flex-none sm:size-[72px]" />
     </div>
   );
 }

@@ -34,7 +34,7 @@ const CLASSES_BOITE_ANNEE =
 const CLASSES_ANNEE =
   "font-chiffre text-[32px] leading-none font-bold sm:mt-1 sm:text-[64px] [@media(max-height:820px)]:text-[32px] [@media(max-height:499.98px)]:text-[28px]";
 const CLASSES_TITRE =
-  "relative z-10 mx-auto flex max-w-[60ch] shrink-0 flex-col items-center gap-2 px-4 text-center [@media(min-width:1024px)_and_(max-height:820px)]:pointer-events-none [@media(min-width:1024px)_and_(max-height:820px)]:absolute [@media(min-width:1024px)_and_(max-height:820px)]:inset-x-0 [@media(min-width:1024px)_and_(max-height:820px)]:top-5 [@media(max-height:499.98px)]:sr-only";
+  "relative z-10 mx-auto flex max-w-[60ch] shrink-0 flex-col items-center gap-2 px-4 text-center [@media(min-width:1180px)_and_(max-height:820px)]:pointer-events-none [@media(min-width:1180px)_and_(max-height:820px)]:absolute [@media(min-width:1180px)_and_(max-height:820px)]:inset-x-0 [@media(min-width:1180px)_and_(max-height:820px)]:top-5 [@media(max-height:499.98px)]:sr-only";
 const CLASSES_H1 =
   "font-titre text-[28px] leading-tight font-semibold sm:text-[40px] [@media(max-height:820px)]:text-[24px]";
 const CLASSES_GUIDE = "flex items-start gap-3 text-left [@media(max-height:820px)]:hidden";

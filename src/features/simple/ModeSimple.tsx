@@ -91,9 +91,10 @@ export function ModeSimple() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href={ROUTES.accueil}
-              className="font-titre inline-flex min-h-11 items-center text-2xl font-semibold no-underline sm:text-[28px]"
+              className="font-titre inline-flex min-h-11 flex-wrap items-baseline gap-x-2 text-2xl font-semibold no-underline sm:text-[28px]"
             >
-              Khaïma 2046 <span className="font-texte ml-2 text-lg font-normal">· mode simple</span>
+              <span className="whitespace-nowrap">Khaïma 2046</span>
+              <span className="font-texte text-lg font-normal">· mode simple</span>
             </Link>
             <Link
               href={ROUTES.musee}
@@ -108,7 +109,7 @@ export function ModeSimple() {
         </header>
       </EnteteAube>
 
-      <div className="mx-auto flex max-w-[1040px] flex-col gap-7 px-4 pb-8 sm:px-8 sm:pb-12">
+      <div className="mx-auto flex max-w-[1040px] flex-col gap-7 px-4 pb-20 sm:px-8 sm:pb-20">
         <BarreReglages lectureDisponible={disponible} enLecture={enCours === "tout"} toutLire={toutLire} />
 
         <main id="contenu" className="flex flex-col gap-7">

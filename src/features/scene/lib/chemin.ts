@@ -43,8 +43,3 @@ export function anneeDepuisZ(z: number): number {
   const t = rang - i;
   return REPERES[i] + t * (REPERES[i + 1] - REPERES[i]);
 }
-
-/** Année (arrondie, bornée) correspondant à une position z. */
-export function zVersAnnee(z: number): number {
-  return Math.round(anneeDepuisZ(z));
-}

@@ -54,7 +54,7 @@ src/styles/tokens.css  SOURCE UNIQUE des couleurs/polices/rayons
 ## Design « verre & sable »
 
 - Couleurs, polices, rayons : `src/styles/tokens.css`. Vitres : classes `vitre` / `vitre-nuit` (opacité ≥ 0,66).
-- Fraunces 600 pour les titres, DM Sans pour le texte, Space Mono 700 pour années / N° / compteurs.
+- Polices (choisies par l'équipe, version AXOPEN) : Unbounded pour les titres et les chiffres (années, N°, compteurs), Nunito pour le texte. Ne pas en changer sans accord.
 - Espacements en multiples de 8 px. Coins 2 px (boutons) et 4 px (vitres).
 - **Un seul bouton `principal` par écran.** Les autres : `secondaire`.
 - **4 vitres maximum** visibles en même temps.

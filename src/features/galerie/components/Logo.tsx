@@ -12,7 +12,7 @@ export function Logo({ onClick }: { onClick?: (e: MouseEvent<HTMLAnchorElement>)
       href={ROUTES.accueil}
       onClick={onClick}
       aria-label="Khaïma 2046, le musée du futur : retour à l'accueil"
-      className="vitre pointer-events-auto flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 no-underline sm:gap-3 sm:px-5 sm:py-3"
+      className="vitre bas:gap-2 bas:px-3 bas:py-1 pointer-events-auto flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 no-underline sm:gap-3 sm:px-5 sm:py-3"
     >
       {/* Décoratif : le nom est écrit juste à côté */}
       {/* eslint-disable-next-line @next/next/no-img-element -- SVG statique, export sans optimisation d'images */}
@@ -21,13 +21,13 @@ export function Logo({ onClick }: { onClick?: (e: MouseEvent<HTMLAnchorElement>)
         alt=""
         width={40}
         height={40}
-        className="block size-8 flex-none sm:size-10"
+        className="bas:size-8 block size-8 flex-none sm:size-10"
       />
       <span className="flex min-w-0 flex-col">
-        <span className="font-titre text-[15px] font-semibold tracking-[0.04em] uppercase sm:text-lg">
+        <span className="font-titre bas:text-[15px] text-[15px] font-semibold tracking-[0.04em] uppercase max-[400px]:text-sm sm:text-lg">
           Khaïma 2046
         </span>
-        <span className="text-encre-douce hidden text-xs sm:block">le musée du futur</span>
+        <span className="text-encre-douce bas:hidden hidden text-xs sm:block">le musée du futur</span>
       </span>
     </Link>
   );

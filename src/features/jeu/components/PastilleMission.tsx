@@ -84,7 +84,7 @@ export function PastilleMission() {
           </m.span>
         ) : null}
       </AnimatePresence>
-      <p className="bg-sable-clair text-encre border-ligne shadow-vitre-sm font-chiffre flex flex-wrap items-center gap-x-2 rounded-full border px-3 py-1 text-sm font-bold">
+      <p className="bg-sable-clair text-encre border-ligne shadow-vitre-sm font-chiffre flex items-center gap-x-2 rounded-full border px-3 py-1 text-sm font-bold whitespace-nowrap">
         <Etoile />
         <span>{score} pts</span>
         {tempsMasque || temps === null ? null : (
@@ -99,7 +99,9 @@ export function PastilleMission() {
         )}
         <span aria-hidden="true">·</span>
         <span>
-          {faits}/{objectifs.length} objectifs
+          {faits}/{objectifs.length}
+          {/* Téléphone : le mot reste lu, mais la pastille tient sur une ligne */}
+          <span className="max-sm:sr-only"> objectifs</span>
         </span>
       </p>
       <p aria-live="polite" className="sr-only">

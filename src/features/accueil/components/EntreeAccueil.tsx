@@ -78,7 +78,7 @@ export function EntreeAccueil() {
         initial={sansCascade ? false : "cache"}
         animate="visible"
         variants={cascade}
-        className="flex w-full flex-col items-center gap-[clamp(0.375rem,1.7svh,1.25rem)] text-center"
+        className="@container flex w-full flex-col items-center gap-[clamp(0.375rem,1.7svh,1.25rem)] text-center"
       >
         <Bloc>
           <p className="font-chiffre text-encre-douce text-xs tracking-[0.08em] sm:text-[13px]">
@@ -86,6 +86,7 @@ export function EntreeAccueil() {
           </p>
         </Bloc>
 
+        {/* Taille du titre en cqi (largeur de la carte) : Unbounded est large, il doit tenir dans la carte sur téléphone */}
         {/* U1 : Khaïma 2046, le musée du futur. W7 : animation « bienvenue », logo fixe en secours. */}
         <Bloc className="flex flex-col items-center gap-2">
           <Animation
@@ -98,7 +99,7 @@ export function EntreeAccueil() {
           />
           <h1
             id="titre-accueil"
-            className="font-titre text-[clamp(2.5rem,min(13vw,8.5svh),5rem)] leading-none font-semibold"
+            className="font-titre text-[clamp(1.5rem,min(13cqi,8.5svh),5rem)] leading-none font-semibold"
           >
             <span className="sr-only">{TITRE}</span>
             <m.span aria-hidden="true" variants={lettres} className="inline-block whitespace-nowrap">

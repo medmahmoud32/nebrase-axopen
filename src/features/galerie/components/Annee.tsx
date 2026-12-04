@@ -51,12 +51,16 @@ export function Annee() {
 
   return (
     // B3 (Sprint 5) : chiffres plus compacts jusqu'à 1280 px (et au zoom 125 %), pour ne jamais sortir de l'écran
-    <div className="vitre court:px-5 court:py-3 flex-none px-3 py-2 text-right sm:px-5 sm:py-3 xl:px-6 xl:py-4">
-      <p className="text-encre-douce text-[11px] tracking-[0.1em] uppercase sm:text-xs">Vous êtes en</p>
-      <p className="font-chiffre court:text-[48px] text-[28px] leading-none font-bold sm:mt-1 sm:text-[40px] xl:text-[64px]">
+    <div className="vitre court:px-5 court:py-3 bas:px-3 bas:py-1 flex-none px-3 py-2 text-right sm:px-5 sm:py-3 xl:px-6 xl:py-4">
+      <p className="text-encre-douce bas:sr-only text-[11px] tracking-[0.1em] uppercase sm:text-xs">
+        Vous êtes en
+      </p>
+      <p className="font-chiffre court:text-[48px] bas:mt-0 bas:text-[28px] text-[28px] leading-none font-bold sm:mt-1 sm:text-[40px] xl:text-[64px]">
         <Chiffres annee={annee} />
       </p>
-      <p className="text-encre-douce mt-1 text-xs sm:mt-2 sm:text-[13px]">{texteSousAnnee(annee)}</p>
+      <p className="text-encre-douce bas:sr-only mt-1 text-xs sm:mt-2 sm:text-[13px]">
+        {texteSousAnnee(annee)}
+      </p>
     </div>
   );
 }

@@ -23,7 +23,7 @@ export function Compteur() {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <p className="flex flex-col gap-1">
-        <span className="text-encre-douce sr-only text-xs tracking-[0.1em] uppercase sm:not-sr-only">
+        <span className="text-encre-douce bas:sr-only sr-only text-xs tracking-[0.1em] uppercase sm:not-sr-only">
           Souvenirs sauvés
         </span>
         <span className="flex items-center gap-1.5">

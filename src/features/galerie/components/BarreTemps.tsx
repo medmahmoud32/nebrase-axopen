@@ -73,7 +73,7 @@ export function BarreTemps({ onMenu, simple = false }: Props) {
   const valeur = cibleAnnee ?? annee;
 
   return (
-    <div className="vitre pointer-events-auto flex flex-col gap-3 p-3 sm:p-4 lg:flex-row lg:items-center lg:gap-6 lg:px-6">
+    <div className="vitre bas:flex-row bas:items-center bas:gap-3 bas:px-3 bas:py-1 pointer-events-auto flex flex-col gap-3 p-3 sm:p-4 lg:flex-row lg:items-center lg:gap-6 lg:px-6">
       <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3">
         <Bouton
           id={ID_BOUTON_PRECEDENTE}
@@ -162,7 +162,7 @@ export function BarreTemps({ onMenu, simple = false }: Props) {
       </div>
 
       {/* B3 : passe à la ligne plutôt que de sortir de l'écran (1024 px, zoom 125 %…) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 lg:flex-none lg:justify-end lg:gap-4">
+      <div className="bas:flex-none bas:flex-nowrap flex flex-wrap items-center justify-between gap-2 lg:flex-none lg:justify-end lg:gap-4">
         <Compteur />
         <div className="flex flex-wrap items-center gap-2">
           {/* U5 : pendant la visite, le mode simple reste accessible par un lien texte dans la vitre du guide */}

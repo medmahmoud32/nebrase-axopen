@@ -26,7 +26,7 @@ export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
       ref={cadre}
       data-bloque-defilement
       aria-labelledby="titre-cartel"
-      className={`affiche court:top-40 court:gap-2 court:p-4 pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-44 sm:left-8 sm:w-96 sm:p-6 ${masque ? "invisible" : ""}`}
+      className={`affiche court:top-40 court:gap-2 court:p-4 bas:top-2 bas:left-2 bas:z-40 bas:max-h-[calc(100svh-1rem)] bas:gap-2 bas:overflow-y-auto bas:p-3 pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-44 sm:left-8 sm:w-96 sm:p-6 ${masque ? "invisible" : ""}`}
     >
       <div className="flex items-center justify-between gap-2">
         <p className="font-chiffre text-encre-douce flex flex-wrap items-center gap-x-3 text-xs sm:text-[13px]">
