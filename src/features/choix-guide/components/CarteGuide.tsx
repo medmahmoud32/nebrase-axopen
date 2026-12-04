@@ -119,7 +119,6 @@ export function CarteGuide({ guide: g, actif, onChoisir }: Props) {
             key={g.id}
             cle={`voix-${g.id}`}
             texte={g.presentation}
-            voix={g.voix}
             libelle="Écouter sa voix"
             nom={g.id === "libre" ? ": visite libre" : `: ${g.nom}`}
           />

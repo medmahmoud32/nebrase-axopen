@@ -31,6 +31,12 @@ export const ECHELLE_STAND = 1.35;
 const ECART_LATERAL = LARGEUR_CHEMIN / 2 + 2.2;
 /** Décalage en profondeur quand plusieurs œuvres partagent la même année et le même côté. */
 const ECART_MEME_ANNEE = 5;
+/**
+ * Deux œuvres de la même année, de part et d'autre du chemin (2007 : smartphone et Muraille verte) :
+ * la seconde est posée un peu plus loin, pour que les deux stands et leurs panneaux « 2007 » ne soient
+ * pas côte à côte.
+ */
+const DECALAGE_PAIRE = 4;
 
 /**
  * ═══ W3 (finalisation) : COURBE DU CHEMIN ═══
@@ -118,7 +124,8 @@ export type Placement = {
 /**
  * Alterne gauche / droite dans l'ordre chronologique. Les œuvres doivent être triées par année.
  * A7 (Sprint 7) : les œuvres d'une même année (2007 : smartphone et Muraille verte) partagent le
- * même z, l'une à gauche et l'autre à droite du chemin. Une 3e œuvre la même année serait reculée.
+ * même année, l'une à gauche et l'autre à droite du chemin, la seconde un peu plus loin (DECALAGE_PAIRE).
+ * Une 3e œuvre la même année serait reculée.
  */
 export function placerOeuvres(oeuvres: Oeuvre[]): Placement[] {
   const cotesParAnnee = new Map<number, (-1 | 1)[]>();
@@ -132,7 +139,9 @@ export function placerOeuvres(oeuvres: Oeuvre[]): Placement[] {
     cotesParAnnee.set(oeuvre.annee, [...pris, cote]);
     prochain = -cote as -1 | 1;
 
-    const z = anneeVersZ(oeuvre.annee) - AVANCE_OEUVRE - rang * ECART_MEME_ANNEE;
+    const seconde = pris.length > 0 && rang === 0;
+    const z =
+      anneeVersZ(oeuvre.annee) - AVANCE_OEUVRE - rang * ECART_MEME_ANNEE - (seconde ? DECALAGE_PAIRE : 0);
     return { oeuvre, cote, position: [courbe(z) + cote * ECART_LATERAL, 0, z] };
   });
 }

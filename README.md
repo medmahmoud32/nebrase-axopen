@@ -135,11 +135,13 @@ Le seul « coût » restant est porté par une infrastructure publique et gratui
 
 ### Voix enregistrées (ElevenLabs), toujours sans serveur
 
-Les textes fixes (présentations et visite des guides, histoires des œuvres) sont lus par des voix ElevenLabs
+Tous les textes lus à voix haute (présentations et visite des guides, histoires des œuvres, « Tout lire » du
+mode simple) sont lus par des voix ElevenLabs
 (Sarah pour Mariem et les œuvres, George pour Cheikh Ahmed, Jessica pour Nour). Elles sont **générées une fois**
 (`npm run voix`, clé dans `.env.local`, jamais publiée) puis servies comme **fichiers statiques** (`public/audio/`,
-~3 Mo, chargés seulement au clic sur « Écouter »). Le site ne contient ni clé ni appel à une API. Les phrases avec le
-prénom du visiteur gardent la voix du navigateur (Web Speech). Voix : ElevenLabs.
+~3 Mo, chargés seulement au clic sur « Écouter »). Le site ne contient ni clé ni appel à une API, et plus aucune voix
+de synthèse du navigateur : un texte non enregistré n'a pas de bouton « Écouter », et `npm run voix` efface les
+voix dont le texte a disparu. Voix : ElevenLabs.
 
 **Audioguide.** Avant d'entrer, le visiteur répond à « Une voix vous raconte chaque œuvre ? » (modifiable
 dans le Menu). Si oui, la voix démarre dès qu'un cartel s'ouvre, le bouton devient **Pause / Reprendre**
@@ -349,7 +351,7 @@ Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **c
 | Animations d'interface                         | `motion` (avec `LazyMotion`)          | Animations fluides, chargées par morceaux                                                             |
 | Confettis de bienvenue                         | `canvas-confetti` (import dynamique)  | Léger, désactivé en mouvement réduit                                                                  |
 | Enseignes et années dans la scène              | Textures canvas                       | Texte net dans la 3D sans police 3D ni DOM supplémentaire                                             |
-| Voix des guides, lecture                       | Web Speech API                        | Natif du navigateur, aucun fichier audio                                                              |
+| Voix des guides, lecture                       | ElevenLabs (fichiers statiques)       | Voix enregistrées une fois, aucune clé ni API dans le site                                            |
 | Ambiance sonore                                | Web Audio API (vent procédural)       | Aucun fichier son à télécharger                                                                       |
 
 **Règles appliquées :** three.js n'est chargé que sur `/musee`, après le premier affichage. Seules les propriétés `transform` et `opacity` sont animées (accélération GPU). Avec `prefers-reduced-motion`, toutes les animations sont coupées ou remplacées par un simple fondu.

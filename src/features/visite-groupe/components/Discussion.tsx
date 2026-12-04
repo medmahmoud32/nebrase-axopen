@@ -36,8 +36,9 @@ export function Discussion() {
         ref={journal}
         role="log"
         aria-label="Messages de la visite"
-        tabIndex={0}
-        className="bg-sable-clair/80 border-ligne rounded-vitre flex max-h-56 min-h-24 flex-col gap-3 overflow-y-auto border p-2"
+        // Lecture seule : ni curseur de saisie ni cadre de champ au clic (on n'y écrit pas). Le navigateur
+        // rend lui-même la zone défilante accessible au clavier.
+        className="bg-sable-clair/80 border-ligne rounded-vitre flex max-h-56 min-h-24 cursor-default flex-col gap-3 overflow-y-auto border p-2 caret-transparent"
       >
         {messages.length === 0 ? (
           <li className="text-encre-douce text-sm">Aucun message pour l&apos;instant. Dites bonjour !</li>

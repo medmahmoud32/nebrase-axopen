@@ -4,8 +4,8 @@ import minutees from "@/data/voix-minutage.json";
 /**
  * Voix enregistrées (ElevenLabs), générées UNE FOIS par `npm run voix` (scripts/generer-voix.mjs) et servies
  * comme fichiers statiques (public/audio/) : aucune clé ni aucun serveur dans le site.
- * Un texte est reconnu par l'empreinte de son contenu : si le texte change, il retombe sur la voix du navigateur
- * jusqu'à la prochaine génération. Les textes personnalisés (prénom du visiteur) restent en Web Speech.
+ * Un texte est reconnu par l'empreinte de son contenu : si le texte change, il n'a plus de voix (ni de bouton
+ * « Écouter ») jusqu'à la prochaine génération (`npm run voix`).
  */
 const EMPREINTES = new Set<string>(enregistrees);
 

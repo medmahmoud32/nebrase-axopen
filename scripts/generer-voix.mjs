@@ -4,9 +4,10 @@
  * Clé : fichier .env.local (ignoré par git), soit « ELEVENLABS_API_KEY=... », soit la clé seule.
  * Sortie : public/audio/<empreinte>.mp3 + src/data/voix.json (liste des empreintes présentes).
  * Le site ne contient ni clé ni appel à ElevenLabs : il lit ces fichiers statiques (src/lib/audio/useLecture.ts).
- * Déjà généré = ignoré (relancer ne coûte rien). Quota atteint = arrêt propre, le reste garde la voix du navigateur.
+ * Déjà généré = ignoré (relancer ne coûte rien). Quota atteint = arrêt propre (un texte sans voix n'a pas de bouton « Écouter »).
+ * Une voix dont le texte a disparu est supprimée.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const racine = join(import.meta.dirname, "..");
@@ -50,6 +51,8 @@ const texteAudio = (o) =>
 const aFaire = [];
 for (const g of guides) aFaire.push([g.presentation, VOIX[g.id]]);
 for (const o of oeuvres) aFaire.push([texteAudio(o), VOIX.mariem]);
+// Mode simple, « Tout lire » : les phrases de liaison entre les œuvres
+for (const t of Object.values(lireJson("lecture-simple.json"))) aFaire.push([t, VOIX.mariem]);
 for (const g of guides) {
   for (const e of etapesCommunes) {
     const texte = g.etapes?.[e.id] ?? e.texte;
@@ -123,6 +126,16 @@ for (const o of oeuvres) {
   writeFileSync(fichierJson, JSON.stringify({ debuts }) + "\n");
   caracteres += texte.length;
   console.log(`${e}.mp3 + minutage  ${o.titre}`);
+}
+
+// Ménage : une voix dont le texte n'existe plus (texte modifié ou supprimé) est effacée
+const attendues = new Set(aFaire.map(([t]) => empreinte(t)));
+for (const f of readdirSync(DOSSIER)) {
+  const e = f.replace(/\.(mp3|json)$/, "");
+  if (!attendues.has(e)) {
+    unlinkSync(join(DOSSIER, f));
+    console.log(`supprimé (texte disparu) : ${f}`);
+  }
 }
 
 const minutees = readdirSync(DOSSIER)

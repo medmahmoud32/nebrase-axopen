@@ -6,18 +6,16 @@ import { fichierVoix } from "./voixEnregistrees";
 
 /**
  * Lecteur partagé : UN seul son à la fois sur tout le site.
- * Voix enregistrée (ElevenLabs, fichier statique) quand le texte a été enregistré, sinon Web Speech API
- * (par exemple les phrases avec le prénom du visiteur). Aucun serveur : des fichiers et le navigateur.
+ * Uniquement des voix enregistrées (ElevenLabs, fichiers statiques générés par `npm run voix`) :
+ * aucun serveur, aucune voix de synthèse du navigateur. Un texte non enregistré n'a pas de bouton « Écouter ».
  */
 export type EtatLecteur = {
   /** Identifiant de la lecture en cours (une œuvre, une étape…), null si rien ne joue */
   cle: string | null;
   statut: "arret" | "lecture" | "pause";
-  /** Vrai pour une voix enregistrée (fichier) : temps et durée connus, sous-titres synchronisés */
-  fichier: boolean;
 };
 
-const ARRET: EtatLecteur = { cle: null, statut: "arret", fichier: false };
+const ARRET: EtatLecteur = { cle: null, statut: "arret" };
 let etat: EtatLecteur = ARRET;
 let audio: HTMLAudioElement | null = null;
 const abonnes = new Set<() => void>();
@@ -37,8 +35,11 @@ const sAbonner = (f: () => void) => {
 /** Identifiant de la lecture en cours (null si rien ne joue) */
 export const cleEnCours = () => (etat.statut === "arret" ? null : etat.cle);
 
-/** Élément audio de la voix enregistrée en cours (pour le temps écoulé et la durée), ou null */
+/** Élément audio de la voix en cours (pour le temps écoulé et la durée), ou null */
 export const audioEnCours = () => audio;
+
+/** Le texte a-t-il une voix enregistrée ? (sinon, pas de bouton « Écouter ») */
+export const aUneVoix = (texte: string) => fichierVoix(texte) !== null;
 
 export function arreterLecture() {
   if (audio) {
@@ -46,67 +47,70 @@ export function arreterLecture() {
     audio = null;
     a.pause();
   }
-  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
   if (etat.statut !== "arret") publier(ARRET);
 }
 
 export function mettreEnPause() {
-  if (etat.statut !== "lecture") return;
-  if (audio) audio.pause();
-  else window.speechSynthesis.pause();
+  if (etat.statut !== "lecture" || !audio) return;
+  audio.pause();
   publier({ ...etat, statut: "pause" });
 }
 
 export function reprendreLecture() {
-  if (etat.statut !== "pause") return;
-  if (audio) void audio.play().catch(arreterLecture);
-  else window.speechSynthesis.resume();
+  if (etat.statut !== "pause" || !audio) return;
+  void audio.play().catch(arreterLecture);
   publier({ ...etat, statut: "lecture" });
 }
 
-/** Lance la lecture de `texte` (coupe celle en cours). `voix` : débit et hauteur de la voix du navigateur. */
-export function lireTexte(cle: string, texte: string, voix?: { rate: number; pitch: number }) {
+/** Numéro de la lecture en cours : une lecture coupée n'enchaîne plus sur la suivante */
+let generation = 0;
+
+/** Lance la lecture de `texte` (coupe celle en cours). */
+export function lireTexte(cle: string, texte: string) {
+  lireSuite(cle, [texte]);
+}
+
+/**
+ * Lit plusieurs textes à la suite sous une seule clé (« Tout lire » du mode simple) : chaque texte joue sa
+ * voix enregistrée, l'un après l'autre (un texte non enregistré est sauté).
+ */
+export function lireSuite(cle: string, textes: string[]) {
   arreterLecture();
+  const numero = ++generation;
+  const actuelle = () => numero === generation && etat.cle === cle && etat.statut !== "arret";
 
-  const parle = () => {
-    if (!("speechSynthesis" in window)) return publier(ARRET);
-    const u = new SpeechSynthesisUtterance(texte);
-    u.lang = "fr-FR";
-    u.rate = voix?.rate ?? 0.95;
-    u.pitch = voix?.pitch ?? 1;
-    const fin = () => {
-      if (etat.cle === cle) publier(ARRET);
+  const jouer = (i: number) => {
+    if (i >= textes.length) return publier(ARRET);
+    const suivant = () => {
+      if (actuelle()) jouer(i + 1);
     };
-    u.onend = fin;
-    u.onerror = fin;
-    publier({ cle, statut: "lecture", fichier: false });
-    window.speechSynthesis.speak(u);
+    const fichier = fichierVoix(textes[i]);
+    if (!fichier) return suivant();
+
+    const a = new Audio(fichier);
+    audio = a;
+    a.onended = () => {
+      if (audio !== a) return;
+      audio = null;
+      suivant();
+    };
+    // Pause / lecture venues d'ailleurs (touches multimédia du système) : l'état suit
+    a.onpause = () => {
+      if (audio === a && !a.ended && etat.statut === "lecture") publier({ ...etat, statut: "pause" });
+    };
+    a.onplay = () => {
+      if (audio === a && etat.statut === "pause") publier({ ...etat, statut: "lecture" });
+    };
+    // Lecture refusée ou fichier introuvable : on passe au texte suivant
+    a.play().catch(() => {
+      if (audio !== a) return;
+      audio = null;
+      suivant();
+    });
   };
 
-  const fichier = fichierVoix(texte);
-  if (!fichier) return parle();
-
-  const a = new Audio(fichier);
-  audio = a;
-  a.onended = () => {
-    if (audio !== a) return;
-    audio = null;
-    publier(ARRET);
-  };
-  // Pause / lecture venues d'ailleurs (touches multimédia du système) : l'état suit
-  a.onpause = () => {
-    if (audio === a && !a.ended && etat.statut === "lecture") publier({ ...etat, statut: "pause" });
-  };
-  a.onplay = () => {
-    if (audio === a && etat.statut === "pause") publier({ ...etat, statut: "lecture" });
-  };
-  publier({ cle, statut: "lecture", fichier: true });
-  // Fichier introuvable ou lecture refusée : la voix du navigateur prend le relais
-  a.play().catch(() => {
-    if (audio !== a) return;
-    audio = null;
-    parle();
-  });
+  publier({ cle, statut: "lecture" });
+  jouer(0);
 }
 
 /** État du lecteur partagé (se met à jour à chaque lecture, pause, fin) */
@@ -125,10 +129,10 @@ const rien = () => () => {};
  * démonté (donner une `key` liée au contenu pour couper la lecture au changement d'œuvre ou d'étape).
  */
 export function useLecture() {
-  // false côté serveur, vrai si le navigateur sait lire à voix haute
+  // false côté serveur, vrai si le navigateur sait jouer un fichier audio
   const disponible = useSyncExternalStore(
     rien,
-    () => "speechSynthesis" in window || "Audio" in window,
+    () => "Audio" in window,
     () => false,
   );
   const lecteur = useEtatLecteur();
@@ -142,13 +146,13 @@ export function useLecture() {
     };
   }, []);
 
-  /** `voix` (Sprint 6) : débit et hauteur propres à un guide (facultatif, voix du navigateur seulement). */
+  /** `texte` : un texte, ou une liste lue à la suite (chaque texte avec sa voix enregistrée). */
   const lire = useCallback(
-    (cle: string, texte: string, voix?: { rate: number; pitch: number }) => {
+    (cle: string, texte: string | string[]) => {
       if (!disponible) return;
       if (etat.cle === cle && etat.statut !== "arret") return arreterLecture();
       lancees.current.add(cle);
-      lireTexte(cle, texte, voix);
+      lireSuite(cle, Array.isArray(texte) ? texte : [texte]);
     },
     [disponible],
   );

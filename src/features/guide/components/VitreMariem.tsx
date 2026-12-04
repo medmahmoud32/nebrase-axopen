@@ -62,12 +62,11 @@ export function VitreMariem({ guide, etape, index, total, onPrecedent, onSuivant
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">
-        {/* US-3.6 : la key coupe la lecture au changement d'étape (ou de guide). C3 : voix du guide. */}
+        {/* US-3.6 : la key coupe la lecture au changement d'étape (ou de guide). C3 : voix enregistrée du guide. */}
         <BoutonEcouter
           key={`${guide.id}-${etape.id}`}
           cle={`guide-${etape.id}`}
           texte={texte}
-          voix={guide.voix}
           nom={guide.nom}
         />
         <Bouton variante="secondaire" className="px-4" disabled={index === 0} onClick={onPrecedent}>

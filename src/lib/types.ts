@@ -79,8 +79,6 @@ export type Guide = {
   nom: string;
   role: string;
   presentation: string;
-  /** Réglages de la synthèse vocale (Web Speech API) */
-  voix: { rate: number; pitch: number };
   /** Texte de chaque étape de la visite, par id d'étape (src/data/guide.json), dans le ton du guide */
   etapes: Record<string, string>;
   /** Messages de la galerie et du mur des rêves, dans le ton du guide */

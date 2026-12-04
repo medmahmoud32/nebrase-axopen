@@ -90,7 +90,7 @@ export function useAudioCartel(
   }, [cle]);
 
   useEffect(() => {
-    if (!actif || !lecteur.fichier || minutage) return;
+    if (!actif || minutage) return;
     let vivant = true;
     void chargerMinutage(texte).then((m) => {
       if (vivant && m) setMinutageDe({ cle, debuts: m });
@@ -98,11 +98,11 @@ export function useAudioCartel(
     return () => {
       vivant = false;
     };
-  }, [actif, lecteur.fichier, minutage, texte, cle]);
+  }, [actif, minutage, texte, cle]);
 
   // Suivi du temps : une image sur deux suffit, l'état ne change que si le mot ou l'anneau bougent
   useEffect(() => {
-    if (!actif || !lecteur.fichier || enPause) return;
+    if (!actif || enPause) return;
     let image = 0;
     const suivre = () => {
       const a = audioEnCours();
@@ -122,7 +122,7 @@ export function useAudioCartel(
     return () => cancelAnimationFrame(image);
     // mots dépend du texte (stable pour une œuvre)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actif, lecteur.fichier, enPause, minutage, cle]);
+  }, [actif, enPause, minutage, cle]);
 
   // Le mot prononcé reste visible : la boîte défile ligne par ligne
   useEffect(() => {
@@ -140,11 +140,7 @@ export function useAudioCartel(
       {mots.slice(debutHistoire).map((m, i) => {
         const n = i + debutHistoire;
         const classe =
-          !lecteur.fichier || n > position.mot
-            ? ""
-            : n === position.mot
-              ? "bg-lumiere text-encre rounded-sm"
-              : "text-encre";
+          n > position.mot ? "" : n === position.mot ? "bg-lumiere text-encre rounded-sm" : "text-encre";
         return (
           <span key={n} className={classe}>
             {m}{" "}
@@ -171,7 +167,7 @@ export function useAudioCartel(
       aria-label={enPause ? "Reprendre la lecture du cartel" : "Mettre en pause la lecture du cartel"}
       onClick={enPause ? reprendreLecture : mettreEnPause}
     >
-      <Anneau progression={lecteur.fichier ? position.progression : 0} enPause={enPause} />
+      <Anneau progression={position.progression} enPause={enPause} />
       {enPause ? "Reprendre" : "Pause"}
     </Bouton>
   );

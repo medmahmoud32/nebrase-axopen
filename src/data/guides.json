@@ -4,7 +4,6 @@
     "nom": "Mariem",
     "role": "Ingénieure de Nouakchott, venue de 2046",
     "presentation": "J'ai vu 2046 et je veux vous montrer comment on y arrive. Mes souvenirs s'effacent : aidez-moi à les sauver !",
-    "voix": { "rate": 1.05, "pitch": 1.15 },
     "etapes": {
       "bienvenue": "Bienvenue ! Je suis Mariem. J'ai vu 2046 et je veux vous montrer comment on y arrive. Avancez avec moi sur le chemin de lumière.",
       "smartphone": "Voici 2007. Un petit écran dans la poche va changer la façon dont l'humanité parle, apprend et se soigne.",
@@ -25,7 +24,6 @@
     "nom": "Cheikh Ahmed",
     "role": "Grand-père conteur du désert",
     "presentation": "Assieds-toi sous la khaïma, mon enfant. Mariem m'a confié ses souvenirs de 2046, et je vais te les raconter comme on raconte les belles histoires.",
-    "voix": { "rate": 0.85, "pitch": 0.8 },
     "etapes": {
       "bienvenue": "Assieds-toi, mon enfant. Mariem m'a confié ses souvenirs de 2046. Marchons ensemble sur ce chemin de lumière, et je te raconterai comment le monde a changé.",
       "smartphone": "Il était une fois, en 2007, un petit écran qui tenait dans la main. Grâce à lui, les gens ont pu se parler, apprendre et se soigner, même loin des villes.",
@@ -46,7 +44,6 @@
     "nom": "Nour",
     "role": "Petite intelligence lumineuse du musée",
     "presentation": "Bip ! Je suis Nour, la petite lumière du musée. Mariem m'a confié ses souvenirs. On joue à les retrouver ?",
-    "voix": { "rate": 1.15, "pitch": 1.5 },
     "etapes": {
       "bienvenue": "Bip ! Je suis Nour. Mariem m'a confié ses souvenirs de 2046. Suis-moi sur le chemin de lumière !",
       "smartphone": "2007 ! Un téléphone avec un écran magique. On peut parler, apprendre et se soigner avec.",
@@ -67,7 +64,6 @@
     "nom": "Visite libre",
     "role": "Sans guide",
     "presentation": "Explorez le musée à votre rythme, sans guide. Vous pourrez en choisir un à tout moment.",
-    "voix": { "rate": 1, "pitch": 1 },
     "etapes": {},
     "messages": {
       "porte": "Le futur s'efface : éclairez les souvenirs gris pour les sauver.",

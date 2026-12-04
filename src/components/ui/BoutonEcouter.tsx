@@ -1,6 +1,6 @@
 "use client";
 
-import { useLecture } from "@/lib/audio/useLecture";
+import { aUneVoix, useLecture } from "@/lib/audio/useLecture";
 import { Bouton } from "./Bouton";
 import { IconeSon } from "./icones";
 
@@ -12,15 +12,14 @@ type Props = {
   nom?: string;
   /** Texte visible (par défaut « Écouter ») */
   libelle?: string;
-  /** Sprint 6 : voix d'un guide (débit, hauteur) */
-  voix?: { rate: number; pitch: number };
   className?: string;
   /** Sprint 9 : « principal » quand c'est l'action principale de l'écran (page d'une œuvre) */
   variante?: "principal" | "secondaire";
 };
 
 /**
- * Bouton « Écouter » (Web Speech API, via useLecture). N'apparaît pas si le navigateur ne sait pas lire.
+ * Bouton « Écouter » : voix enregistrée (ElevenLabs, via useLecture). N'apparaît pas si le texte n'a pas de
+ * voix enregistrée ou si le navigateur ne sait pas jouer un fichier audio.
  * U6 (Sprint 5) : toujours icône + texte (jamais l'icône seule).
  * La lecture s'arrête quand le bouton est démonté : donner une `key` liée au contenu
  * (œuvre, étape) pour couper la lecture au changement.
@@ -30,12 +29,11 @@ export function BoutonEcouter({
   texte,
   nom,
   libelle = "Écouter",
-  voix,
   className = "",
   variante = "secondaire",
 }: Props) {
   const { disponible, enCours, lire } = useLecture();
-  if (!disponible) return null;
+  if (!disponible || !aUneVoix(texte)) return null;
 
   const enLecture = enCours === cle;
   const visible = enLecture ? "Arrêter" : libelle;
@@ -47,7 +45,7 @@ export function BoutonEcouter({
       variante={variante}
       className={`px-4 ${className}`}
       aria-label={nom ? nomAccessible : undefined}
-      onClick={() => lire(cle, texte, voix)}
+      onClick={() => lire(cle, texte)}
     >
       <IconeSon />
       {visible}

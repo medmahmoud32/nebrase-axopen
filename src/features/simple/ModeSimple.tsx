@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EnteteAube } from "@/components/decor/EnteteAube";
 import { BarreLecture, IconeSalle } from "@/components/ui";
+import LECTURE from "@/data/lecture-simple.json";
 import { useLecture } from "@/lib/audio/useLecture";
 import { ROUTES } from "@/lib/constantes";
 import { FUTUR, OEUVRES, PASSE, SALLES, texteAudio } from "@/lib/oeuvres";
@@ -51,17 +52,15 @@ export function ModeSimple() {
     };
   }, [taille]);
 
+  // « Tout lire » : une liste lue à la suite, chaque texte avec sa voix enregistrée (scripts/generer-voix.mjs)
   const toutLire = () =>
-    lire(
-      "tout",
-      [
-        "Khaïma 2046, le musée du futur. Les réussites de l'humanité entre 2006 et 2046.",
-        "Le passé, réel.",
-        ...PASSE.map(texteAudio),
-        "Le futur, imaginé.",
-        ...FUTUR.map(texteAudio),
-      ].join(" "),
-    );
+    lire("tout", [
+      LECTURE.intro,
+      LECTURE.passe,
+      ...PASSE.map(texteAudio),
+      LECTURE.futur,
+      ...FUTUR.map(texteAudio),
+    ]);
 
   const liste = filtre === "toutes" ? OEUVRES : OEUVRES.filter((o) => o.salle === filtre);
   const courant = Math.min(index, liste.length - 1);
