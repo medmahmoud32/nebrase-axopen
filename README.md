@@ -133,6 +133,14 @@ Le seul « coût » restant est porté par une infrastructure publique et gratui
   Trystero permet de basculer vers MQTT ou BitTorrent en changeant un import.
 - **Taille du groupe** : le maillage complet convient à une visite de groupe (quelques dizaines de pairs), pas à des milliers de visiteurs simultanés dans un même salon.
 
+### Voix enregistrées (ElevenLabs), toujours sans serveur
+
+Les textes fixes (présentations et visite des guides, histoires des œuvres) sont lus par des voix ElevenLabs
+(Sarah pour Mariem et les œuvres, George pour Cheikh Ahmed, Jessica pour Nour). Elles sont **générées une fois**
+(`npm run voix`, clé dans `.env.local`, jamais publiée) puis servies comme **fichiers statiques** (`public/audio/`,
+~3 Mo, chargés seulement au clic sur « Écouter »). Le site ne contient ni clé ni appel à une API. Les phrases avec le
+prénom du visiteur gardent la voix du navigateur (Web Speech). Voix : ElevenLabs.
+
 ### Où regarder dans le code
 
 - `src/p2p/transport.ts` : le seul fichier qui connaît Trystero (signalisation, STUN, statistiques).

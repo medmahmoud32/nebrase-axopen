@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "validate": "npm run lint && npm run typecheck && npm run format:check && npm run build",
     "images": "node scripts/optimiser-images.mjs",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "voix": "node scripts/generer-voix.mjs"
   },
   "browserslist": [
     "defaults and fully supports es6-module"

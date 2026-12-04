@@ -206,6 +206,10 @@ export function ModeSimple() {
               ))}
             </ul>
           </section>
+          {/* Crédit demandé par ElevenLabs (forfait gratuit) pour les voix enregistrées */}
+          <p className="text-encre-douce mt-10 text-sm">
+            Voix des guides et des œuvres : ElevenLabs. Phrases personnalisées : voix de votre navigateur.
+          </p>
         </main>
       </div>
     </div>

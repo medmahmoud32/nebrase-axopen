@@ -8,6 +8,8 @@ const basePath = process.env.PAGES_BASE_PATH || undefined;
 const nextConfig: NextConfig = {
   output: "export",
   basePath,
+  // Voix enregistrées (public/audio) : le navigateur a besoin du préfixe pour les charger
+  env: { NEXT_PUBLIC_BASE_PATH: basePath ?? "" },
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: {
