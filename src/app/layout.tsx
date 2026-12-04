@@ -7,7 +7,7 @@ const DESCRIPTION =
   "Khaïma 2046, le musée du futur, ouvert à toutes et tous : les inventions, découvertes et aventures humaines de 2006 à 2046. La Nuit de l'Info 2026.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://musee-2046-brown.vercel.app"),
+  metadataBase: new URL("https://medmahmoud32.github.io/nebrase-axopen/"),
   title: "Khaïma 2046 — le musée du futur",
   description: DESCRIPTION,
   // Partage sur les réseaux : image 1200 × 630 générée par `npm run images` (public/og.png)
