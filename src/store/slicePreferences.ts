@@ -16,8 +16,14 @@ export type SlicePreferences = {
   guide: IdGuide | null;
   /** Livre d'or (Sprint 8) : prénom signé dans le livre de 2046 ("" = un voyageur du temps) */
   signature: string;
+  /**
+   * Audioguide : chaque œuvre est racontée dès que son cartel s'ouvre (voix enregistrée + sous-titres).
+   * null = pas encore demandé (aucune lecture automatique), true / false = choix du visiteur.
+   */
+  audioguide: boolean | null;
   setTaille: (t: Taille) => void;
   basculerSon: () => void;
+  choisirAudioguide: (actif: boolean) => void;
   /** `extra` : mission accomplie et rang au moment de signer (musée vivant) */
   ajouterReve: (texte: string, signature: string, extra?: Pick<Reve, "missionAccomplie" | "rang">) => void;
   /** Musée vivant : relie un mot local à son identifiant dans le livre en ligne (pas de doublon) */
@@ -50,7 +56,9 @@ export const creerSlicePreferences: StateCreator<EtatMusee, [], [], SlicePrefere
   didacticielVu: false,
   guide: null,
   signature: "",
+  audioguide: null,
   setTaille: (taille) => set({ taille }),
+  choisirAudioguide: (audioguide) => set({ audioguide }),
   basculerSon: () => set((s) => ({ son: !s.son })),
   ajouterReve: (texte, signature, extra) => {
     set((s) => ({

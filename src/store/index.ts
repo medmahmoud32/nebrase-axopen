@@ -88,6 +88,8 @@ export const useMusee = create<EtatMusee>()(
         souvenirsSauves: s.souvenirsSauves,
         taille: s.taille,
         son: s.son,
+        // Audioguide : nouveau champ, complété par l'état initial (null) pour les anciennes sauvegardes
+        audioguide: s.audioguide,
         reves: s.reves,
         didacticielVu: s.didacticielVu,
         guide: s.guide,

@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { Bouton, BoutonEcouter, IconeFermer, IconeSalle, ImageOeuvre } from "@/components/ui";
-import { numero, SALLES, texteAudio } from "@/lib/oeuvres";
+import { Bouton, IconeFermer, IconeSalle, ImageOeuvre } from "@/components/ui";
+import { numero, SALLES } from "@/lib/oeuvres";
 import type { Oeuvre } from "@/lib/types";
 import { useClicExterieur } from "@/lib/useClicExterieur";
 import { useMusee } from "@/store";
 import { ID_BOUTON_HISTOIRE } from "../lib/useClavier";
+import { useAudioCartel } from "./AudioCartel";
 
 type Props = {
   oeuvre: Oeuvre;
@@ -21,6 +22,9 @@ export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
   const cadre = useRef<HTMLElement>(null);
   // Clic en dehors : on ferme sans déplacer le focus (le visiteur vient de cliquer ailleurs, il y reste)
   useClicExterieur(cadre, !masque, () => useMusee.getState().ouvrir(null));
+  // Audioguide : la voix démarre seule si le visiteur l'a choisi (préférence sauvegardée)
+  const auto = useMusee((s) => s.audioguide === true);
+  const audio = useAudioCartel(oeuvre, auto);
   return (
     <section
       ref={cadre}
@@ -65,18 +69,18 @@ export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
           </h2>
         </div>
       </div>
-      <p className="text-encre-moyenne text-[15px] leading-relaxed">{oeuvre.court}</p>
+      {/* Pendant la lecture, les sous-titres remplacent le résumé : le cartel garde sa taille */}
+      {audio.actif ? (
+        audio.sousTitres
+      ) : (
+        <p className="text-encre-moyenne text-[15px] leading-relaxed">{oeuvre.court}</p>
+      )}
       <div className="flex flex-wrap gap-2">
         <Bouton id={ID_BOUTON_HISTOIRE} className="flex-1 whitespace-nowrap" onClick={onLire}>
           Lire l&apos;histoire
         </Bouton>
-        {/* US-3.6 : la key coupe la lecture quand l'œuvre change (démontage du bouton). U6 : icône + texte. */}
-        <BoutonEcouter
-          key={oeuvre.id}
-          cle={`cartel-${oeuvre.id}`}
-          texte={texteAudio(oeuvre)}
-          nom="le cartel"
-        />
+        {/* US-3.6 : changer d'œuvre coupe la lecture. U6 : icône + texte. Audioguide : Pause / Reprendre. */}
+        {audio.bouton}
       </div>
     </section>
   );

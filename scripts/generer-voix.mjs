@@ -81,6 +81,56 @@ for (const [texte, voix] of aFaire) {
   console.log(`${e}.mp3  ${texte.slice(0, 60)}…`);
 }
 
+// Audioguide : les histoires des œuvres sont (ré)enregistrées AVEC le minutage de chaque mot, pour des
+// sous-titres synchronisés. Sortie : <empreinte>.mp3 (remplacé) + <empreinte>.json { debuts: [ms par mot] }.
+// Sans minutage (quota atteint), le site estime le début des mots : rien ne casse.
+let quota = true;
+for (const o of oeuvres) {
+  if (!quota) break;
+  const texte = texteAudio(o).replace(/\s+/g, " ").trim();
+  const e = empreinte(texte);
+  const fichierJson = join(DOSSIER, `${e}.json`);
+  if (existsSync(fichierJson)) continue;
+  const r = await fetch(
+    `https://api.elevenlabs.io/v1/text-to-speech/${VOIX.mariem}/with-timestamps?output_format=mp3_44100_64`,
+    {
+      method: "POST",
+      headers: { "xi-api-key": cleApi, "Content-Type": "application/json" },
+      body: JSON.stringify({ text: texte, model_id: MODELE }),
+    },
+  );
+  if (!r.ok) {
+    console.log(`Minutage arrêté (${r.status}) : ${(await r.text()).slice(0, 160)}`);
+    quota = false;
+    break;
+  }
+  const { audio_base64, alignment } = await r.json();
+  // Début de chaque mot = début de son premier caractère (les mots sont séparés par une espace)
+  const debuts = [];
+  let nouveauMot = true;
+  alignment.characters.forEach((c, i) => {
+    if (c === " ") nouveauMot = true;
+    else if (nouveauMot) {
+      debuts.push(Math.round(alignment.character_start_times_seconds[i] * 1000));
+      nouveauMot = false;
+    }
+  });
+  if (debuts.length !== texte.split(" ").length) {
+    console.log(`Minutage ignoré pour ${o.id} : ${debuts.length} mots au lieu de ${texte.split(" ").length}`);
+    continue;
+  }
+  writeFileSync(join(DOSSIER, `${e}.mp3`), Buffer.from(audio_base64, "base64"));
+  writeFileSync(fichierJson, JSON.stringify({ debuts }) + "\n");
+  caracteres += texte.length;
+  console.log(`${e}.mp3 + minutage  ${o.titre}`);
+}
+
+const minutees = readdirSync(DOSSIER)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => f.slice(0, -5))
+  .sort();
+writeFileSync(join(racine, "src/data/voix-minutage.json"), JSON.stringify(minutees, null, 2) + "\n");
+
 const presents = readdirSync(DOSSIER)
   .filter((f) => f.endsWith(".mp3"))
   .map((f) => f.slice(0, -4))

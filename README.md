@@ -141,6 +141,12 @@ Les textes fixes (présentations et visite des guides, histoires des œuvres) so
 ~3 Mo, chargés seulement au clic sur « Écouter »). Le site ne contient ni clé ni appel à une API. Les phrases avec le
 prénom du visiteur gardent la voix du navigateur (Web Speech). Voix : ElevenLabs.
 
+**Audioguide.** Avant d'entrer, le visiteur répond à « Une voix vous raconte chaque œuvre ? » (modifiable
+dans le Menu). Si oui, la voix démarre dès qu'un cartel s'ouvre, le bouton devient **Pause / Reprendre**
+(anneau de progression), le vent d'ambiance baisse et des **sous-titres mot à mot** suivent la voix, grâce au
+minutage de chaque mot enregistré une fois avec ElevenLabs (`public/audio/<empreinte>.json`). Sans réponse :
+aucune lecture automatique (lecteurs d'écran, lieux calmes) ; jamais en mode simple.
+
 ### Où regarder dans le code
 
 - `src/p2p/transport.ts` : le seul fichier qui connaît Trystero (signalisation, STUN, statistiques).

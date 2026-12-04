@@ -1,6 +1,7 @@
 export { Bouton, LienBouton, classesBouton } from "./Bouton";
 export { BoutonEcouter } from "./BoutonEcouter";
 export { BoutonSon } from "./BoutonSon";
+export { BoutonAudioguide } from "./BoutonAudioguide";
 export { SonAmbiance } from "./SonAmbiance";
 export { Mariem } from "./Mariem";
 export { Animation } from "./Animation";

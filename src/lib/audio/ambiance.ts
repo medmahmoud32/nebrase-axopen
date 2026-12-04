@@ -71,6 +71,15 @@ export function demarrerVent() {
   vent = { source, lfo, volume };
 }
 
+/** Audioguide : le vent baisse pendant qu'une voix parle, puis revient (fondu de 0,4 s) */
+export function attenuerVent(oui: boolean) {
+  if (!ctx || !vent) return;
+  const g = vent.volume.gain;
+  g.cancelScheduledValues(ctx.currentTime);
+  g.setValueAtTime(g.value, ctx.currentTime);
+  g.linearRampToValueAtTime(oui ? VOLUME_VENT * 0.25 : VOLUME_VENT, ctx.currentTime + 0.4);
+}
+
 export function arreterVent() {
   if (!ctx || !vent) return;
   const { source, lfo, volume } = vent;

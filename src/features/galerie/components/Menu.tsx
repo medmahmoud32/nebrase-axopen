@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Bouton, BoutonSon, Dialog, LienBouton } from "@/components/ui";
+import { Bouton, BoutonAudioguide, BoutonSon, Dialog, LienBouton } from "@/components/ui";
 import { ROUTES } from "@/lib/constantes";
 import { guidePourVisite, useGuideChoisi } from "@/lib/guides";
 import { useMusee } from "@/store";
@@ -59,7 +59,7 @@ export function Menu({ ouvert, onChange, onAide, quitter = false, jeu }: Props) 
       description={
         confirmerQuitter || confirmer
           ? "Votre progression est gardée."
-          : "Pause : reprendre, aide, son, mode simple, guide ou accueil."
+          : "Pause : reprendre, aide, son, audioguide, mode simple, guide ou accueil."
       }
       largeur="etroite"
     >
@@ -100,6 +100,7 @@ export function Menu({ ouvert, onChange, onAide, quitter = false, jeu }: Props) 
             Aide et commandes
           </Bouton>
           <BoutonSon />
+          <BoutonAudioguide />
           {/* R4 (Sprint 7) : pendant une visite, on la reprend (pas de relance depuis 2006) */}
           {enVisite ? (
             <Bouton variante="secondaire" onClick={() => changer(false)}>

@@ -13,6 +13,7 @@ import { GUIDES, useGuideChoisi } from "@/lib/guides";
 import type { IdGuide } from "@/lib/types";
 import { useMusee } from "@/store";
 import { CarteGuide } from "./components/CarteGuide";
+import { QuestionAudioguide } from "./components/QuestionAudioguide";
 
 const cascade: Variants = { cache: {}, visible: { transition: { staggerChildren: 0.08 } } };
 
@@ -120,10 +121,12 @@ export function ChoixGuide() {
           </fieldset>
 
           <div className="court:flex-row court:flex-wrap court:justify-center court:gap-x-6 flex flex-col items-center gap-2">
+            {/* Audioguide : demandé une fois, modifiable ensuite dans le Menu */}
+            <QuestionAudioguide />
             <Bouton taille="lg" onClick={entrer} disabled={!selection} className="w-full sm:w-auto">
               Entrer dans la Khaïma
             </Bouton>
-            <p aria-live="polite" className="text-encre-douce text-sm">
+            <p aria-live="polite" className="text-encre-douce court:sr-only text-sm">
               {selection
                 ? `Votre choix : ${GUIDES.find((g) => g.id === selection)?.nom}.`
                 : "Choisissez un guide (ou la visite libre) pour entrer."}

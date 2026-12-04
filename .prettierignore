@@ -3,3 +3,6 @@ out
 node_modules
 package-lock.json
 next-env.d.ts
+
+# Voix enregistrées et minutage générés par npm run voix
+public/audio/
