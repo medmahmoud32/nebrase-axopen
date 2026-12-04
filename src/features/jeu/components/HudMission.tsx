@@ -27,7 +27,7 @@ export function HudMission() {
     <Vitre
       as="section"
       aria-label="Mission"
-      className="court:max-h-[calc(100svh-26rem)] bas:max-h-[calc(100svh-11rem)] bas:overflow-y-auto bas:py-0 pointer-events-auto flex max-h-[calc(100svh-16rem)] flex-col gap-2 overflow-y-auto px-4 py-0 sm:max-h-[calc(100svh-24rem)] sm:w-0 sm:min-w-full sm:overflow-y-auto sm:p-4"
+      className="court:max-h-[calc(100svh-26rem)] bas:max-h-[calc(100svh-11rem)] bas:overflow-y-auto bas:py-0 pointer-events-auto flex max-h-[calc(100svh-22rem)] w-0 min-w-full flex-col gap-2 overflow-y-auto px-3 py-0 sm:max-h-[calc(100svh-24rem)] sm:p-4"
     >
       <button
         type="button"

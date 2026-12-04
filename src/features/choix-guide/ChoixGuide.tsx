@@ -38,8 +38,17 @@ export function ChoixGuide() {
     if (el) el.scrollBy({ left: sens * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
+  // Audioguide : demandé dans une fenêtre après « Entrer », une seule fois (réponse sauvegardée)
+  const [question, setQuestion] = useState(false);
   const entrer = () => {
     if (!selection) return;
+    if (useMusee.getState().audioguide === null) return setQuestion(true);
+    partir();
+  };
+
+  const partir = () => {
+    if (!selection) return;
+    setQuestion(false);
     const etat = useMusee.getState();
     etat.choisirGuide(selection);
     // A9 (Sprint 7) : venu du menu « Changer de guide » → retour au musée à la même année
@@ -121,12 +130,10 @@ export function ChoixGuide() {
           </fieldset>
 
           <div className="court:flex-row court:flex-wrap court:justify-center court:gap-x-6 flex flex-col items-center gap-2">
-            {/* Audioguide : demandé une fois, modifiable ensuite dans le Menu */}
-            <QuestionAudioguide />
             <Bouton taille="lg" onClick={entrer} disabled={!selection} className="w-full sm:w-auto">
               Entrer dans la Khaïma
             </Bouton>
-            <p aria-live="polite" className="text-encre-douce court:sr-only text-sm">
+            <p aria-live="polite" className="text-encre-douce text-sm">
               {selection
                 ? `Votre choix : ${GUIDES.find((g) => g.id === selection)?.nom}.`
                 : "Choisissez un guide (ou la visite libre) pour entrer."}
@@ -140,6 +147,7 @@ export function ChoixGuide() {
           </div>
         </Vitre>
       </AvecMouvement>
+      <QuestionAudioguide ouvert={question} onFermer={() => setQuestion(false)} onRepondu={partir} />
     </main>
   );
 }

@@ -1,45 +1,48 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { Bouton } from "@/components/ui";
+import { Bouton, Dialog } from "@/components/ui";
 import { useMusee } from "@/store";
 
+type Props = {
+  ouvert: boolean;
+  /** Échap ou « Fermer » : on reste sur la page, rien n'est enregistré */
+  onFermer: () => void;
+  /** Réponse enregistrée : on entre dans la Khaïma */
+  onRepondu: () => void;
+};
+
 /**
- * Audioguide, demandé UNE fois avant d'entrer : « Une voix vous raconte chaque œuvre ? ».
+ * Audioguide, demandé UNE fois, dans une fenêtre qui s'ouvre après « Entrer dans la Khaïma »
+ * (impossible à manquer, contrairement à une question posée dans la page).
  * Oui = la voix démarre dès qu'un cartel s'ouvre (Pause / Reprendre, sous-titres). Non = bouton « Écouter ».
- * Pas de réponse = pas de lecture automatique (lecteurs d'écran, lieux calmes). Modifiable dans le Menu.
+ * Déjà répondu = la fenêtre ne s'ouvre plus ; on change d'avis dans le Menu (bouton « Audioguide »).
  */
-export function QuestionAudioguide() {
-  // Pré-rendu : aucune réponse ; la sauvegarde s'applique ensuite côté client
-  const choix = useSyncExternalStore(
-    useMusee.subscribe,
-    () => useMusee.getState().audioguide,
-    () => null,
-  );
-  const choisir = (actif: boolean) => useMusee.getState().choisirAudioguide(actif);
+export function QuestionAudioguide({ ouvert, onFermer, onRepondu }: Props) {
+  const repondre = (actif: boolean) => {
+    useMusee.getState().choisirAudioguide(actif);
+    onRepondu();
+  };
 
   return (
-    <fieldset className="court:flex court:items-center court:gap-3 m-0 border-0 p-0">
-      <legend className="text-encre-moyenne court:float-left court:mb-0 court:w-auto mb-2 w-full text-center text-[15px]">
-        Une voix vous raconte chaque œuvre ?
-      </legend>
-      <div className="flex justify-center gap-2">
-        {[
-          { valeur: true, libelle: "Oui" },
-          { valeur: false, libelle: "Non" },
-        ].map(({ valeur, libelle }) => (
-          <Bouton
-            key={libelle}
-            variante="secondaire"
-            className="px-5 aria-pressed:border-2"
-            aria-pressed={choix === valeur}
-            onClick={() => choisir(valeur)}
-          >
-            {choix === valeur ? <span aria-hidden="true">✓</span> : null}
-            {libelle}
-          </Bouton>
-        ))}
+    <Dialog
+      ouvert={ouvert}
+      onChange={(o) => (o ? null : onFermer())}
+      // Espace insécable avant « ? » : le point d'interrogation ne passe jamais seul à la ligne
+      titre={"Une voix vous raconte chaque œuvre ?"}
+      largeur="etroite"
+    >
+      <p className="text-encre-moyenne mt-3 text-base leading-relaxed">
+        Dès que vous ouvrez une œuvre, elle est racontée à voix haute, avec les sous-titres. Vous pourrez la
+        mettre en pause, et changer d&apos;avis à tout moment dans le Menu.
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Bouton className="flex-1 whitespace-nowrap" onClick={() => repondre(true)}>
+          Oui, racontez-moi
+        </Bouton>
+        <Bouton variante="secondaire" className="flex-1 whitespace-nowrap" onClick={() => repondre(false)}>
+          Non, je préfère lire
+        </Bouton>
       </div>
-    </fieldset>
+    </Dialog>
   );
 }

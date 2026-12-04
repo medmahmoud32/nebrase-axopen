@@ -21,18 +21,29 @@ import { estEnMission } from "./lib/mission";
 import { useClavier } from "./lib/useClavier";
 import { useDidacticielVu } from "./lib/useSouvenirsSauves";
 
-/** Écran d'au moins 640 px de large et assez haut : la mission se range sous l'année (sinon au-dessus de la barre,
- *  repliée ; c'est aussi le cas d'un téléphone tenu à l'horizontale, trop peu haut pour une colonne) */
-function useEcranLarge() {
-  const [large, setLarge] = useState(false);
+/**
+ * Où ranger la mission :
+ * - « colonne » (≥ 640 px de large, assez haut) : sous l'année, à sa largeur ;
+ * - « telephone » (téléphone à la verticale) : en haut à droite aussi, sous la pastille de score,
+ *   pour laisser la scène dégagée ;
+ * - « bas » (écran très peu haut : téléphone à l'horizontale) : repliée, au-dessus de la barre du temps.
+ */
+type PlaceMission = "colonne" | "telephone" | "bas";
+function usePlaceMission(): PlaceMission {
+  const [place, setPlace] = useState<PlaceMission>("bas");
   useEffect(() => {
-    const requete = window.matchMedia("(min-width: 640px) and (min-height: 501px)");
-    const lire = () => setLarge(requete.matches);
+    const haut = window.matchMedia("(min-height: 501px)");
+    const large = window.matchMedia("(min-width: 640px)");
+    const lire = () => setPlace(!haut.matches ? "bas" : large.matches ? "colonne" : "telephone");
     lire();
-    requete.addEventListener("change", lire);
-    return () => requete.removeEventListener("change", lire);
+    haut.addEventListener("change", lire);
+    large.addEventListener("change", lire);
+    return () => {
+      haut.removeEventListener("change", lire);
+      large.removeEventListener("change", lire);
+    };
   }, []);
-  return large;
+  return place;
 }
 
 /**
@@ -77,7 +88,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
   const viser = useMusee((s) => s.viser);
   const setAnnee = useMusee((s) => s.setAnnee);
   const [histoireOuverte, setHistoireOuverte] = useState(false);
-  const large = useEcranLarge();
+  const place = usePlaceMission();
   const mission = jeu?.hud && !enVisite ? jeu.hud : null;
   // U4 : didacticiel au premier passage (hors visite guidée), ou rouvert par « ? Aide »
   const didacticielVu = useDidacticielVu();
@@ -165,12 +176,13 @@ export function Galerie({ scene, guide, jeu }: Props) {
             <div id="hud-emplacement" className={jeu?.actif ? "contents" : "contents sm:*:col-span-2"} />
           </div>
           {/* Colonne de droite : l'année, puis la mission dessous, à la largeur de l'année ; la pastille à côté */}
-          <div className="bas:gap-1 flex flex-col items-end gap-2 xl:flex-row-reverse xl:items-start xl:gap-3">
+          <div className="bas:gap-1 flex flex-col items-end gap-2 max-sm:min-w-44 xl:flex-row-reverse xl:items-start xl:gap-3">
             <div className="grid gap-2">
               <Annee />
-              {large ? mission : null}
+              {place === "colonne" ? mission : null}
             </div>
             {jeu?.pastille}
+            {place === "telephone" ? mission : null}
           </div>
         </header>
 
@@ -195,7 +207,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
               onFermer={fermerCartel}
             />
           ) : mission ? (
-            large ? null : (
+            place !== "bas" ? null : (
               mission
             )
           ) : auDebut && !enVisite ? (
