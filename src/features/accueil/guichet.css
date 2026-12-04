@@ -1,6 +1,6 @@
 /*
  * Guichet de la khaïma (Sprint 11) : CSS GLOBAL de la feature, classes préfixées « guichet- »
- * (pas de CSS module, voir CLAUDE.md). Chargé à la demande avec le guichet (jamais au premier
+ * (pas de CSS module, voir next.config.ts). Chargé à la demande avec le guichet (jamais au premier
  * chargement de l'Accueil). Toile, comptoir et lanterne en CSS 3D ; seuls transform et opacity
  * sont animés ; rien ne bouge en mouvement réduit.
  */

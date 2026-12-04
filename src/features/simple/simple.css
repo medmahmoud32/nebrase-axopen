@@ -1,6 +1,6 @@
 /*
  * Mode simple (Sprint 9) : CSS GLOBAL de la feature, classes préfixées « simple- » (pas de CSS module,
- * voir CLAUDE.md). AUCUNE bibliothèque d'animation sur /simple : tout est en CSS.
+ * voir next.config.ts). AUCUNE bibliothèque d'animation sur /simple : tout est en CSS.
  * Sans JavaScript, tout est visible (les états de départ des animations ne s'appliquent que lorsque
  * JavaScript a posé data-anime="oui"). Mouvement réduit : aucun effet.
  */

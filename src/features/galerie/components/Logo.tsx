@@ -12,7 +12,7 @@ export function Logo({ onClick }: { onClick?: (e: MouseEvent<HTMLAnchorElement>)
       href={ROUTES.accueil}
       onClick={onClick}
       aria-label="Khaïma 2046, le musée du futur : retour à l'accueil"
-      className="vitre bas:gap-2 bas:px-3 bas:py-1 pointer-events-auto flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 no-underline sm:gap-3 sm:px-5 sm:py-3"
+      className="vitre bas:gap-2 bas:px-3 bas:py-1 pointer-events-auto flex min-h-11 min-w-0 items-center gap-2 px-3 py-1 no-underline sm:gap-3 sm:px-5 sm:py-3"
     >
       {/* Décoratif : le nom est écrit juste à côté */}
       {/* eslint-disable-next-line @next/next/no-img-element -- SVG statique, export sans optimisation d'images */}

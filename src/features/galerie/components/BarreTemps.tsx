@@ -73,12 +73,13 @@ export function BarreTemps({ onMenu, simple = false }: Props) {
   const valeur = cibleAnnee ?? annee;
 
   return (
-    <div className="vitre bas:flex-row bas:items-center bas:gap-3 bas:px-3 bas:py-1 pointer-events-auto flex flex-col gap-3 p-3 sm:p-4 lg:flex-row lg:items-center lg:gap-6 lg:px-6">
-      <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3">
+    <div className="vitre bas:flex-row bas:items-center bas:gap-3 bas:px-3 bas:py-1 pointer-events-auto flex flex-row flex-wrap items-center gap-2 p-2 sm:flex-col sm:flex-nowrap sm:items-stretch sm:gap-3 sm:p-4 lg:flex-row lg:items-center lg:gap-6 lg:px-6">
+      <div className="flex min-w-0 flex-1 basis-40 items-center gap-1.5 sm:basis-auto sm:gap-3">
         <Bouton
           id={ID_BOUTON_PRECEDENTE}
           variante="secondaire"
-          className="w-11 flex-none px-0 sm:w-12"
+          // Téléphone : la frise et les flèches de marche suffisent, la barre reste sur une ligne
+          className="w-11 flex-none px-0 max-sm:hidden sm:w-12"
           aria-label={precedente ? `Stand précédent : ${precedente.titre}` : "Stand précédent"}
           disabled={!precedente}
           onClick={() => allerEtGarderFocus(-1)}
@@ -152,7 +153,7 @@ export function BarreTemps({ onMenu, simple = false }: Props) {
         <Bouton
           id={ID_BOUTON_SUIVANTE}
           variante="secondaire"
-          className="w-11 flex-none px-0 sm:w-12"
+          className="w-11 flex-none px-0 max-sm:hidden sm:w-12"
           aria-label={suivante ? `Stand suivant : ${suivante.titre}` : "Stand suivant"}
           disabled={!suivante}
           onClick={() => allerEtGarderFocus(1)}
@@ -162,7 +163,7 @@ export function BarreTemps({ onMenu, simple = false }: Props) {
       </div>
 
       {/* B3 : passe à la ligne plutôt que de sortir de l'écran (1024 px, zoom 125 %…) */}
-      <div className="bas:flex-none bas:flex-nowrap flex flex-wrap items-center justify-between gap-2 lg:flex-none lg:justify-end lg:gap-4">
+      <div className="bas:flex-none bas:flex-nowrap flex flex-none flex-wrap items-center justify-between gap-2 sm:flex-auto lg:flex-none lg:justify-end lg:gap-4">
         <Compteur />
         <div className="flex flex-wrap items-center gap-2">
           {/* U5 : pendant la visite, le mode simple reste accessible par un lien texte dans la vitre du guide */}
@@ -178,7 +179,7 @@ export function BarreTemps({ onMenu, simple = false }: Props) {
           <Bouton
             id={ID_BOUTON_MENU}
             variante="secondaire"
-            className="px-4"
+            className="px-3 sm:px-4"
             aria-haspopup="dialog"
             onClick={onMenu}
           >
@@ -196,7 +197,7 @@ export function BarreTemps({ onMenu, simple = false }: Props) {
             >
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
-            Menu
+            <span className="max-sm:sr-only">Menu</span>
           </Bouton>
         </div>
       </div>

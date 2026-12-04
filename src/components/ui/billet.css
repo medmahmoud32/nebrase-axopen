@@ -1,6 +1,6 @@
 /*
  * Billet d'entrée (Sprint 11) : CSS GLOBAL du composant, classes préfixées « billet- »
- * (pas de CSS module, voir CLAUDE.md). Objet en CSS 3D : 2 faces (preserve-3d), bords dentelés,
+ * (pas de CSS module, voir next.config.ts). Objet en CSS 3D : 2 faces (preserve-3d), bords dentelés,
  * souche perforée, ombre douce. Seuls transform et opacity sont animés (GPU).
  */
 

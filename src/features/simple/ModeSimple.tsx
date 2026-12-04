@@ -13,7 +13,7 @@ import { BarreReglages } from "./components/BarreReglages";
 import { Frise } from "./components/Frise";
 import { idCarte, LigneOeuvre } from "./components/LigneOeuvre";
 import { useApparition, useIndicateur } from "./lib/effets";
-// CSS global de la feature (classes simple-*) : PAS de CSS module ni de motion sur /simple (CLAUDE.md)
+// CSS global de la feature (classes simple-*) : PAS de CSS module ni de motion sur /simple
 import "./simple.css";
 
 type Filtre = Salle | "toutes";

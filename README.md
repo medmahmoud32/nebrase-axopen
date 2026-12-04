@@ -281,7 +281,7 @@ src/
 └─ styles/tokens.css     Design tokens (couleurs, polices, espacements)
 ```
 
-**Règle d'architecture** : une feature n'importe jamais le code interne d'une autre feature (règle ESLint `no-restricted-imports`). Le contenu vit dans `src/data/` et non dans les composants. Les couleurs viennent uniquement des tokens. Ces règles sont écrites dans `CLAUDE.md` et vérifiées à chaque commit.
+**Règle d'architecture** : une feature n'importe jamais le code interne d'une autre feature (règle ESLint `no-restricted-imports`). Le contenu vit dans `src/data/` et non dans les composants. Les couleurs viennent uniquement des tokens. Ces règles sont vérifiées à chaque commit (ESLint, Prettier, Husky).
 
 ---
 

@@ -1,6 +1,6 @@
 /*
  * Mini-jeu (Sprint 10) : CSS GLOBAL de la feature, classes préfixées « jeu- » (pas de CSS module,
- * voir CLAUDE.md). Marche de l'avatar en CSS pur ; rien ne bouge en mouvement réduit.
+ * voir next.config.ts). Marche de l'avatar en CSS pur ; rien ne bouge en mouvement réduit.
  */
 
 .jeu-avatar {

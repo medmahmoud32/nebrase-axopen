@@ -128,18 +128,18 @@ export function VisiteGroupe({ contexte }: { contexte: Contexte }) {
         <circle cx="17" cy="9" r="2.5" />
         <path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M15 14.5c3 0 6 1.3 6 4.5" strokeLinecap="round" />
       </svg>
-      {contexte === "simple" ? (
-        <>
-          <span className="bas:sr-only max-sm:sr-only">{libelle}</span>
-          {code ? (
-            <span aria-hidden="true" className="font-chiffre bas:inline hidden max-sm:inline">
-              {nombre}
-            </span>
-          ) : null}
-        </>
-      ) : (
-        libelle
-      )}
+      {/* Téléphone : icône seule (+ nombre de visiteurs) ; le libellé reste lu par les lecteurs d'écran */}
+      <span className={contexte === "simple" ? "bas:sr-only max-sm:sr-only" : "max-sm:sr-only"}>
+        {libelle}
+      </span>
+      {code ? (
+        <span
+          aria-hidden="true"
+          className={`font-chiffre hidden max-sm:inline ${contexte === "simple" ? "bas:inline" : ""}`}
+        >
+          {nombre}
+        </span>
+      ) : null}
     </button>
   );
 

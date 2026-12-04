@@ -138,7 +138,7 @@ export function GuideCoin() {
           </>
         )}
       </p>
-      <PortraitGuide guide={guide} className="bas:size-11 size-14 flex-none sm:size-[72px]" />
+      <PortraitGuide guide={guide} className="bas:size-11 size-11 flex-none sm:size-[72px]" />
     </div>
   );
 }

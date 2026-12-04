@@ -32,7 +32,7 @@ export function Compteur() {
             <span
               key={o.id}
               aria-hidden="true"
-              className={`size-2.5 rounded-full ${i < nombre ? "bg-or" : "border-encre-douce border-[1.5px]"}`}
+              className={`size-2.5 rounded-full max-sm:hidden ${i < nombre ? "bg-or" : "border-encre-douce border-[1.5px]"}`}
             />
           ))}
           {/* B2 (Sprint 6) : le nombre « pulse » quand il change (nouvelle key = animation rejouée) */}

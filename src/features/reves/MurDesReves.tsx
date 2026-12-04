@@ -19,7 +19,7 @@ import { classesPolices } from "./lib/polices";
 import type { NouveauMot } from "@/lib/livreStockage";
 import { useSouvenirsSauves } from "./lib/useHydrate";
 import { useLivre } from "./lib/useLivre";
-// CSS global de la feature (classes livre-*) : PAS de CSS module, voir CLAUDE.md
+// CSS global de la feature (classes livre-*) : PAS de CSS module, voir la règle Turbopack de next.config.ts
 import "./livre.css";
 
 /*

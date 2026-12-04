@@ -6,7 +6,7 @@ import type { Marche } from "@/store/sliceJeu";
 import { allerAuStand, toucheIgnoree } from "../lib/marche";
 
 const classeBouton =
-  "jeu-bouton-marche bg-sable-clair/85 border-or/60 shadow-vitre-sm hover:bg-or/20 pointer-events-auto grid size-12 place-items-center bas:size-11 rounded-full border text-encre";
+  "jeu-bouton-marche bg-sable-clair/85 border-or/60 shadow-vitre-sm hover:bg-or/20 pointer-events-auto grid size-11 place-items-center sm:size-12 bas:size-11 rounded-full border text-encre";
 
 const arreter = () => useMusee.getState().marcher(0);
 

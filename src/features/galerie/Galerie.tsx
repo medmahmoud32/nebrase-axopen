@@ -145,7 +145,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
       {scene}
       <Annonce />
 
-      <div className="bas:gap-1 bas:p-2 pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 sm:p-8">
+      <div className="bas:gap-1 bas:p-2 pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 max-sm:gap-2 sm:p-8">
         <header className="flex items-start justify-between gap-4">
           {/* Colonne de gauche : le logo, puis « Mode simple » et « Visite à plusieurs » dessous, même largeur */}
           <div className="bas:flex bas:items-center flex min-w-0 flex-wrap items-center gap-2 sm:grid sm:grid-cols-2 sm:items-stretch">
